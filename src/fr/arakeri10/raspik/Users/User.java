@@ -2,6 +2,8 @@ package fr.arakeri10.raspik.Users;
 
 public abstract class User {
 
+    private static int userID = 0;
+
     private String firstName;
     private String lastName;
     private String email;
@@ -14,6 +16,7 @@ public abstract class User {
         this.email = email;
         this.pseudo = pseudo;
         this.password = String.valueOf(password.hashCode());
+        userID++;
     }
 
     public String getFirstName() {
@@ -57,8 +60,7 @@ public abstract class User {
     }
 
     public static boolean isValidEmail(String email) {
-        String emailRegex = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$";
-        return email.matches(emailRegex);
+        return email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
     }
 
     public static boolean isValidPassword(String password) {
