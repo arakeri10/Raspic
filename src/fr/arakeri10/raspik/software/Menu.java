@@ -29,6 +29,26 @@ public class Menu {
         System.out.print("Enter your choice: ");
     }
 
+    public static void showMainMenu(String name) {
+
+        System.out.println("Welcome to " + name + "!\n");
+        System.out.println("Menu:");
+        System.out.println("1. login");
+        System.out.println("2. Create an account");
+        System.out.println("3. Simple Visitor");
+        System.out.println("4. Exit");
+        System.out.print("Enter your choice: ");
+    }
+
+    public static void showLoginMenu() {
+        System.out.println("Login Menu:");
+        System.out.println("1. Admin login");
+        System.out.println("2. Subscribed login");
+        System.out.println("3. Back to Main Menu");
+        System.out.println("4. Exit");
+        System.out.print("Enter your choice: ");
+    }
+
     public static void showVisitorMenu() {
         System.out.println("Visitor Menu:");
         System.out.println("1. Listen to music");
@@ -51,10 +71,10 @@ public class Menu {
 
     public static void executeCommand(String command) {
         try {
-            if (System.getProperty("os.name").toLowerCase().indexOf("win") >= 0) new ProcessBuilder("cmd.exe", "/c", command).inheritIO().start();
-            else new ProcessBuilder("bash", "-c", command).inheritIO().start();
-
-
+            Process p;
+            if (System.getProperty("os.name").toLowerCase().startsWith("win")) p = new ProcessBuilder("cmd.exe", "/c", command).inheritIO().start();
+            else p = new ProcessBuilder("bash", "-c", command).inheritIO().start();
+            p.waitFor();
         } catch (Exception e) {
             e.printStackTrace();
         }
