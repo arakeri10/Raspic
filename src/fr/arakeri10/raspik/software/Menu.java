@@ -59,8 +59,10 @@ public class Menu {
     public static void showSubscribedMenu() {
         System.out.println("Subscribed Menu:");
         System.out.println("1. Listen to music");
-        System.out.println("2. View subscription details");
-        System.out.println("3. Return to main menu");
+        System.out.println("2. Create a playlist");
+        System.out.println("3. Manage your playlist");
+        System.out.println("4. View your history");
+        System.out.println("5. log out");
         System.out.print("Enter your choice: ");
     }
 

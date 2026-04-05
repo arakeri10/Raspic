@@ -1,20 +1,25 @@
 package fr.arakeri10.raspik.Users;
 
 import fr.arakeri10.raspik.Songs.Playlist;
+import fr.arakeri10.raspik.Songs.Track;
 
 import java.util.ArrayList;
 
 public class Subscribed extends User {
 
-    private ArrayList<Playlist> playlists;
+    private final ArrayList<Playlist> playlists;
+    private final ArrayList<Track> history;
 
     public Subscribed(){
         super("User", "User", "", "User", "User");
         playlists = new ArrayList<>();
+        history = new ArrayList<>();
     }
 
     public Subscribed(String firstName, String lastName, String email, String pseudo, String password) {
         super(firstName, lastName, email, pseudo, password);
+        history = new ArrayList<>();
+        playlists = new ArrayList<>();
     }
 
     public static Subscribed login(ArrayList<User> users, String email, String password) {
@@ -38,5 +43,17 @@ public class Subscribed extends User {
             throw new RuntimeException(e);
         }
         return null;
+    }
+
+    public ArrayList<Track> getHistory() {
+        return history;
+    }
+
+    public ArrayList<Playlist> getPlaylists() {
+        return playlists;
+    }
+
+    public void addPlaylist(Playlist playlist) {
+        playlists.add(playlist);
     }
 }

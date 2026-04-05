@@ -11,7 +11,6 @@ import fr.arakeri10.raspik.Users.User;
 import fr.arakeri10.raspik.Users.Visitor;
 
 import java.util.ArrayList;
-import java.util.logging.Logger;
 
 public class Software {
 
@@ -23,6 +22,8 @@ public class Software {
     private ArrayList<Solo> solos;
     private Visitor visitors;
 
+    private Choice choice = Choice.MAIN_MENU;
+
     public Software() {
         this.users = new ArrayList<>();
         this.albums = new ArrayList<>();
@@ -32,37 +33,12 @@ public class Software {
         this.users.add(new Administrator("toto@tata.com", "toto"));
     }
 
-    public void run()  {
+    public void run() {
         Menu.clearScreen();
-        Choice choice = Choice.MAIN_MENU;
         while (choice != Choice.EXIT) {
             switch (choice) {
                 case MAIN_MENU:
-                    if (currentUser != null) Menu.showMainMenu(currentUser.getFirstName());
-                    else Menu.showMainMenu();
-                    switch (Menu.getIntValue()) {
-                        case 1:
-                            Menu.clearScreen();
-                            Menu.showLoginMenu();
-                            choice = switch (Menu.getIntValue()) {
-                                case 1 -> Choice.ADMIN_LOGIN;
-                                case 2 -> Choice.SUBSCRIBED_LOGIN;
-                                case 4 -> Choice.EXIT;
-                                default -> Choice.MAIN_MENU;
-                            };
-                            break;
-                        case 2:
-                            choice = Choice.NEW_SUBSCRIPTION_MENU;
-                            break;
-                        case 3:
-                            choice = Choice.VISITOR_LOGIN;
-                            break;
-                        case 4:
-                            choice = Choice.EXIT;
-                            break;
-                        default:
-                            System.out.println("Invalid choice. Please try again.");
-                    }
+                    mainMenu();
                     Menu.clearScreen();
                     break;
                 case ADMIN_LOGIN:
@@ -98,7 +74,7 @@ public class Software {
         }
     }
 
-    public Subscribed subscribedlogin() {
+    private Subscribed subscribedlogin() {
         System.out.println("Login Menu:");
         System.out.print("Enter your email: ");
         String email;
@@ -117,7 +93,7 @@ public class Software {
         return Subscribed.login(users, email, password);
     }
 
-    public Administrator administratorlogin() {
+    private Administrator administratorlogin() {
         System.out.println("Admin Login Menu:");
         System.out.print("Enter your email: ");
         String email;
@@ -136,7 +112,7 @@ public class Software {
         return Administrator.login(users, email, password);
     }
 
-    public void createAccount() {
+    private void createAccount() {
         System.out.println("Create Account Menu:");
         System.out.print("Enter your first name: ");
         String firstName;
@@ -174,7 +150,7 @@ public class Software {
         users.add(currentUser);
     }
 
-    public Visitor newVisistor() {
+    private Visitor newVisistor() {
         System.out.println("Welcome Visitor! You can listen to music but you won't be able to create playlists or view subscription details. Enjoy!");
         try {
             Thread.sleep(2000);
@@ -182,6 +158,34 @@ public class Software {
             throw new RuntimeException(e);
         }
         return new Visitor();
+    }
+
+    private void mainMenu() {
+        if (currentUser != null) Menu.showMainMenu(currentUser.getFirstName());
+        else Menu.showMainMenu();
+        switch (Menu.getIntValue()) {
+            case 1:
+                Menu.clearScreen();
+                Menu.showLoginMenu();
+                choice = switch (Menu.getIntValue()) {
+                    case 1 -> Choice.ADMIN_LOGIN;
+                    case 2 -> Choice.SUBSCRIBED_LOGIN;
+                    case 4 -> Choice.EXIT;
+                    default -> Choice.MAIN_MENU;
+                };
+                break;
+            case 2:
+                choice = Choice.NEW_SUBSCRIPTION_MENU;
+                break;
+            case 3:
+                choice = Choice.VISITOR_LOGIN;
+                break;
+            case 4:
+                choice = Choice.EXIT;
+                break;
+            default:
+                System.out.println("Invalid choice. Please try again.");
+        }
     }
 
 }
