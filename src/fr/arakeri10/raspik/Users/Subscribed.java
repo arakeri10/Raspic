@@ -17,8 +17,14 @@ public class Subscribed extends User {
         super(firstName, lastName, email, pseudo, password);
     }
 
-    public Subscribed login(String email, String password) {
-        if (this.verifyEmail(email) && this.verifyPassword(password)) return this;
-        else return null;
+    public static Subscribed login(ArrayList<User> users, String email, String password) {
+        for (User user : users) {
+            if (user.getEmail().equals(email) && user.getPassword().equals(String.valueOf(password.hashCode()))) {
+                if (user instanceof Subscribed) {
+                    return (Subscribed) user;
+                }
+            }
+        }
+        return null;
     }
 }

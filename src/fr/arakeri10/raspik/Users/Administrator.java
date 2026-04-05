@@ -1,5 +1,7 @@
 package fr.arakeri10.raspik.Users;
 
+import java.util.ArrayList;
+
 public class Administrator extends User {
 
     public Administrator() {
@@ -10,9 +12,15 @@ public class Administrator extends User {
         super(firstName, lastName, email, pseudo, password);
     }
 
-    public Administrator login(String email, String password) {
-        if (this.verifyEmail(email) && this.verifyPassword(password)) return this;
-        else return null;
+    public static Administrator login(ArrayList<User> users, String email, String password) {
+        for (User user : users) {
+            if (user.getEmail().equals(email) && user.getPassword().equals(String.valueOf(password.hashCode()))) {
+                if (user instanceof Administrator) {
+                    return (Administrator) user;
+                }
+            }
+        }
+        return null;
     }
 
 
