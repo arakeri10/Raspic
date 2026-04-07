@@ -15,6 +15,7 @@ import fr.arakeri10.raspik.users.Visitor;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 public class Software {
 
@@ -31,6 +32,7 @@ public class Software {
     private Serializer serializer = new Serializer();
 
     private File directory = new File("Data");
+    private HashMap<String, String> files = new HashMap<>();
 
     private Choice choice = Choice.MAIN_MENU;
 
@@ -40,9 +42,11 @@ public class Software {
         this.playlists = new ArrayList<>();
         this.groups = new ArrayList<>();
         this.solos = new ArrayList<>();
+
         this.users.add(new Administrator("toto@tata.com", "toto"));
 
         initFile();
+
     }
 
     public void run() {
@@ -86,7 +90,10 @@ public class Software {
         users.forEach(user -> {
             if (user instanceof Subscribed) {
                 Subscribed subscribed = (Subscribed) user;
-                fileManager.getJsonManager().save(new File(this.getDirectory(), "user/" + subscribed.getPseudo() + ".json"), serializer.getSubscribedSerializer().serialize(subscribed));
+                fileManager.getJsonManager().save(new File(this.getDirectory(), files.get("Subscribed") + subscribed.getPseudo() + ".json"), serializer.getSubscribedSerializer().serialize(subscribed));
+            } else if (user instanceof Administrator) {
+                Administrator administrator = (Administrator) user;
+                fileManager.getJsonManager().save(new File(this.getDirectory(), files.get("Administrator") + administrator.getPseudo() + ".json"), serializer.getAdministratorSerializer().serialize(administrator));
             }
         });
 
@@ -212,29 +219,21 @@ public class Software {
 
     private void initFile(){
 
-        if(!new File(this.getDirectory(), "user").exists()) {
-            new File(this.getDirectory(), "user").mkdirs();
-        }
+        files.put("Subscribed", "user/Subscribed/");
+        files.put("Administrator", "user/Administrator/");
+        files.put("Tracks", "song/Tracks/");
+        files.put("Albums", "song/Albums/");
+        files.put("Playlist", "song/Playlist/");
+        files.put("Solo", "artist/Solo/");
+        files.put("Group", "artist/Group/");
 
-        if(!new File(this.getDirectory(), "song/Tracks").exists()) {
-            new File(this.getDirectory(), "song/Track").mkdirs();
-        }
-
-        if(!new File(this.getDirectory(), "song/Playlist").exists()) {
-            new File(this.getDirectory(), "song/Playlist").mkdirs();
-        }
-
-        if(!new File(this.getDirectory(), "song/Albums").exists()) {
-            new File(this.getDirectory(), "song/Albums").mkdirs();
-        }
-
-        if(!new File(this.getDirectory(), "artist/Solo").exists()) {
-            new File(this.getDirectory(), "artist/Solo").mkdirs();
-        }
-
-        if(!new File(this.getDirectory(), "artist/Group").exists()) {
-            new File(this.getDirectory(), "artist/Group").mkdirs();
-        }
+        files.forEach((key, value) -> {
+            System.out.println("Initializing " + key + " directory...");
+            if(!new File(this.getDirectory(), value).exists()) {
+                System.out.println("Creating " + key + " directory...");
+                new File(this.getDirectory(), value).mkdirs();
+            }
+        });
 
     }
 
