@@ -1,4 +1,4 @@
-package fr.arakeri10.raspik.software;
+package fr.arakeri10.raspik.gui;
 
 import java.util.Scanner;
 

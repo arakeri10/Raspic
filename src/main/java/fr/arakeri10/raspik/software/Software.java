@@ -1,15 +1,19 @@
 package fr.arakeri10.raspik.software;
 
-import fr.arakeri10.raspik.Artist.Group;
-import fr.arakeri10.raspik.Artist.Solo;
-import fr.arakeri10.raspik.Ressouces.Choice;
-import fr.arakeri10.raspik.Songs.Albums;
-import fr.arakeri10.raspik.Songs.Playlist;
-import fr.arakeri10.raspik.Users.Administrator;
-import fr.arakeri10.raspik.Users.Subscribed;
-import fr.arakeri10.raspik.Users.User;
-import fr.arakeri10.raspik.Users.Visitor;
+import fr.arakeri10.raspik.artist.Group;
+import fr.arakeri10.raspik.artist.Solo;
+import fr.arakeri10.raspik.data.fileManager.FileManager;
+import fr.arakeri10.raspik.data.serializer.Serializer;
+import fr.arakeri10.raspik.gui.Menu;
+import fr.arakeri10.raspik.ressouces.Choice;
+import fr.arakeri10.raspik.songs.Albums;
+import fr.arakeri10.raspik.songs.Playlist;
+import fr.arakeri10.raspik.users.Administrator;
+import fr.arakeri10.raspik.users.Subscribed;
+import fr.arakeri10.raspik.users.User;
+import fr.arakeri10.raspik.users.Visitor;
 
+import java.io.File;
 import java.util.ArrayList;
 
 public class Software {
@@ -22,6 +26,12 @@ public class Software {
     private ArrayList<Solo> solos;
     private Visitor visitors;
 
+    private FileManager fileManager = new FileManager();
+
+    private Serializer serializer = new Serializer();
+
+    private File directory = new File("Data");
+
     private Choice choice = Choice.MAIN_MENU;
 
     public Software() {
@@ -31,6 +41,8 @@ public class Software {
         this.groups = new ArrayList<>();
         this.solos = new ArrayList<>();
         this.users.add(new Administrator("toto@tata.com", "toto"));
+
+        initFile();
     }
 
     public void run() {
@@ -70,8 +82,14 @@ public class Software {
                     break;
             }
 
-
         }
+        users.forEach(user -> {
+            if (user instanceof Subscribed) {
+                Subscribed subscribed = (Subscribed) user;
+                fileManager.getJsonManager().save(new File(this.getDirectory(), "user/" + subscribed.getPseudo() + ".json"), serializer.getSubscribedSerializer().serialize(subscribed));
+            }
+        });
+
     }
 
     private Subscribed subscribedlogin() {
@@ -186,6 +204,38 @@ public class Software {
             default:
                 System.out.println("Invalid choice. Please try again.");
         }
+    }
+
+    public File getDirectory(){
+        return this.directory;
+    }
+
+    private void initFile(){
+
+        if(!new File(this.getDirectory(), "user").exists()) {
+            new File(this.getDirectory(), "user").mkdirs();
+        }
+
+        if(!new File(this.getDirectory(), "song/Tracks").exists()) {
+            new File(this.getDirectory(), "song/Track").mkdirs();
+        }
+
+        if(!new File(this.getDirectory(), "song/Playlist").exists()) {
+            new File(this.getDirectory(), "song/Playlist").mkdirs();
+        }
+
+        if(!new File(this.getDirectory(), "song/Albums").exists()) {
+            new File(this.getDirectory(), "song/Albums").mkdirs();
+        }
+
+        if(!new File(this.getDirectory(), "artist/Solo").exists()) {
+            new File(this.getDirectory(), "artist/Solo").mkdirs();
+        }
+
+        if(!new File(this.getDirectory(), "artist/Group").exists()) {
+            new File(this.getDirectory(), "artist/Group").mkdirs();
+        }
+
     }
 
 }
