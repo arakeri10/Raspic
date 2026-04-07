@@ -67,4 +67,9 @@ public class Albums {
      public void removeTrack(String track) {
           this.tracks.remove(track);
     }
+
+    @Override
+    public String toString() {
+        return "Album: " + this.name + " | Artist: " + (artist != null ? artist.getName() : group.getName()) + " | Description: " + this.description;
+    }
 }

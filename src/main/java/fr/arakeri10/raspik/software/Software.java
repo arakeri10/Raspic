@@ -13,6 +13,7 @@ import fr.arakeri10.raspik.users.Subscribed;
 import fr.arakeri10.raspik.users.User;
 import fr.arakeri10.raspik.users.Visitor;
 
+import javax.management.MalformedObjectNameException;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -57,13 +58,27 @@ public class Software {
                     mainMenu();
                     Menu.clearScreen();
                     break;
+                case ADMIN_MENU:
+                    Menu.clearScreen();
+                    Menu.showAdminMenu();
+                    break;
+                case SUBSCRIBED_MENU:
+                    Menu.clearScreen();
+                    Menu.showSubscribedMenu();
+                    break;
+                case VISITOR_MENU:
+                    Menu.clearScreen();
+                    Menu.showVisitorMenu();
+                    break;
                 case ADMIN_LOGIN:
                     administratorlogin();
                     Menu.clearScreen();
+                    choice = Choice.ADMIN_MENU;
                     break;
                 case SUBSCRIBED_LOGIN:
                     subscribedlogin();
                     Menu.clearScreen();
+                    choice = Choice.SUBSCRIBED_MENU;
                     break;
                 case VISITOR_LOGIN:
                     newVisistor();
@@ -73,7 +88,7 @@ public class Software {
                 case NEW_SUBSCRIPTION_MENU:
                     createAccount();
                     Menu.clearScreen();
-                    choice = Choice.MAIN_MENU;
+                    choice = Choice.SUBSCRIBED_MENU;
                     break;
                 case EXIT:
                     Menu.clearScreen();
@@ -200,23 +215,18 @@ public class Software {
                     default -> Choice.MAIN_MENU;
                 };
             }
-
-            case 2 -> {
-                choice = Choice.NEW_SUBSCRIPTION_MENU;
-                Menu.clearScreen();
-                createAccount();
-            }
+            case 2 -> choice = Choice.NEW_SUBSCRIPTION_MENU;
             case 3 -> choice = Choice.VISITOR_LOGIN;
             case 4 -> choice = Choice.EXIT;
             default -> System.out.println("Invalid choice. Please try again.");
         }
     }
 
-    public File getDirectory(){
+    public File getDirectory() {
         return this.directory;
     }
 
-    private void initFile(){
+    private void initFile() {
 
         files.put("Subscribed", "user/Subscribed/");
         files.put("Administrator", "user/Administrator/");
@@ -228,7 +238,7 @@ public class Software {
 
         files.forEach((key, value) -> {
             System.out.println("Initializing " + key + " directory...");
-            if(!new File(this.getDirectory(), value).exists()) {
+            if (!new File(this.getDirectory(), value).exists()) {
                 System.out.println("Creating " + key + " directory...");
                 new File(this.getDirectory(), value).mkdirs();
             }

@@ -29,4 +29,13 @@ public class Group {
     public void addMember(Solo solo) {
         members.add(solo);
     }
+
+    @Override
+    public String toString() {
+        return "Group{" +
+                "members=" + members +
+                ", name='" + name + '\'' +
+                ", description='" + description + '\'' +
+                '}';
+    }
 }

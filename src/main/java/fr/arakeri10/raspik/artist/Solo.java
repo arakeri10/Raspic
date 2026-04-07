@@ -7,6 +7,50 @@ import java.util.ArrayList;
 
 public class Solo {
 
+    private String name;
+    private String description;
+
     private ArrayList<Albums> albums;
     private ArrayList<Track> tracks;
+
+    public Solo(String name, String description) {
+        this.name = name;
+        this.description = description;
+        this.albums = new ArrayList<>();
+        this.tracks = new ArrayList<>();
+    }
+
+    public Solo(String name){
+        this.name = name;
+        this.description = "None";
+
+        this.albums = new ArrayList<>();
+        this.tracks = new ArrayList<>();
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public ArrayList<Albums> getAlbums() {
+        return albums;
+    }
+
+    public ArrayList<Track> getTracks() {
+        return tracks;
+    }
+
+    @Override
+    public String toString() {
+        return "Solo{" +
+                "name='" + name + '\'' +
+                ", description='" + description + '\'' +
+                ", albums=" + albums +
+                ", tracks=" + tracks +
+                '}';
+    }
 }

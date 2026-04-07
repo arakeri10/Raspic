@@ -66,6 +66,16 @@ public class Menu {
         System.out.print("Enter your choice: ");
     }
 
+    public static void showAdminMenu() {
+        System.out.println("Admin Menu:");
+        System.out.println("1. Manage artists");
+        System.out.println("2. Manage albums");
+        System.out.println("3. Manage tracks");
+        System.out.println("4. View statistics");
+        System.out.println("5. log out");
+        System.out.print("Enter your choice: ");
+    }
+
     public static void clearScreen() {
         if (System.getProperty("os.name").contains("Windows")) executeCommand("cls");
         else executeCommand("clear");
