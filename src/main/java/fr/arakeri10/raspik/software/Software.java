@@ -8,12 +8,11 @@ import fr.arakeri10.raspik.gui.Menu;
 import fr.arakeri10.raspik.ressouces.Choice;
 import fr.arakeri10.raspik.songs.Albums;
 import fr.arakeri10.raspik.songs.Playlist;
+import fr.arakeri10.raspik.songs.Track;
 import fr.arakeri10.raspik.users.Administrator;
 import fr.arakeri10.raspik.users.Subscribed;
 import fr.arakeri10.raspik.users.User;
-import fr.arakeri10.raspik.users.Visitor;
 
-import javax.management.MalformedObjectNameException;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -21,12 +20,13 @@ import java.util.HashMap;
 public class Software {
 
     private ArrayList<User> users;
-    private User currentUser;
     private ArrayList<Albums> albums;
+    private ArrayList<Track> tracks;
     private ArrayList<Playlist> playlists;
     private ArrayList<Group> groups;
     private ArrayList<Solo> solos;
-    private Visitor visitors;
+
+    private MenuManager menuManager = new MenuManager();
 
     private FileManager fileManager = new FileManager();
 
@@ -35,7 +35,6 @@ public class Software {
     private File directory = new File("Data");
     private HashMap<String, String> files = new HashMap<>();
 
-    private Choice choice = Choice.MAIN_MENU;
 
     public Software() {
         this.users = new ArrayList<>();
@@ -52,10 +51,10 @@ public class Software {
 
     public void run() {
         Menu.clearScreen();
-        while (choice != Choice.EXIT) {
-            switch (choice) {
-                case MAIN_MENU:
-                    mainMenu();
+        while (menuManager.getChoice() != Choice.EXIT) {
+            switch (menuManager.getChoice()) {
+                case Choice.MAIN_MENU:
+                    menuManager.mainMenu();
                     Menu.clearScreen();
                     break;
                 case ADMIN_MENU:
@@ -71,155 +70,40 @@ public class Software {
                     Menu.showVisitorMenu();
                     break;
                 case ADMIN_LOGIN:
-                    administratorlogin();
+                    menuManager.administratorlogin(users);
                     Menu.clearScreen();
-                    choice = Choice.ADMIN_MENU;
+                    menuManager.setChoice(Choice.ADMIN_MENU);
                     break;
                 case SUBSCRIBED_LOGIN:
-                    subscribedlogin();
+                    menuManager.subscribedlogin(users);
                     Menu.clearScreen();
-                    choice = Choice.SUBSCRIBED_MENU;
+                    menuManager.setChoice(Choice.SUBSCRIBED_MENU);
                     break;
                 case VISITOR_LOGIN:
-                    newVisistor();
-                    choice = Choice.VISITOR_MENU;
+                    menuManager.newVisistor();
+                    menuManager.setChoice(Choice.VISITOR_MENU);
                     Menu.clearScreen();
                     break;
                 case NEW_SUBSCRIPTION_MENU:
-                    createAccount();
+                    menuManager.createAccount();
                     Menu.clearScreen();
-                    choice = Choice.SUBSCRIBED_MENU;
+                    menuManager.setChoice(Choice.SUBSCRIBED_MENU);
+                    users.add(menuManager.getCurrentUser());
                     break;
                 case EXIT:
                     Menu.clearScreen();
                     System.exit(0);
                     break;
                 default:
-                    choice = Choice.MAIN_MENU;
+                    menuManager.setChoice(Choice.MAIN_MENU);
                     Menu.clearScreen();
                     break;
             }
 
         }
-        users.forEach(user -> {
-            if (user instanceof Subscribed) {
-                Subscribed subscribed = (Subscribed) user;
-                fileManager.getJsonManager().save(new File(this.getDirectory(), files.get("Subscribed") + subscribed.getPseudo() + ".json"), serializer.getSubscribedSerializer().serialize(subscribed));
-            } else if (user instanceof Administrator) {
-                Administrator administrator = (Administrator) user;
-                fileManager.getJsonManager().save(new File(this.getDirectory(), files.get("Administrator") + administrator.getPseudo() + ".json"), serializer.getAdministratorSerializer().serialize(administrator));
-            }
-        });
 
-    }
+        saveFile();
 
-    private void subscribedlogin() {
-        System.out.println("Login Menu:");
-        System.out.print("Enter your email: ");
-        String email;
-        do {
-            email = Menu.getStringValue();
-            if (email.isBlank() || !User.isValidEmail(email))
-                System.out.println("Invalid email format. Please enter a valid email: ");
-        } while (email.isBlank() || !User.isValidEmail(email));
-
-        System.out.print("Enter your password: ");
-        String password;
-        do {
-            password = Menu.getStringValue();
-        } while (password.isBlank());
-
-        currentUser = Subscribed.login(users, email, password);
-        choice = Choice.SUBSCRIBED_MENU;
-    }
-
-    private void administratorlogin() {
-        System.out.println("Admin Login Menu:");
-        System.out.print("Enter your email: ");
-        String email;
-        do {
-            email = Menu.getStringValue();
-            if (email.isBlank() || !User.isValidEmail(email))
-                System.out.println("Invalid email format. Please enter a valid email: ");
-        } while (email.isBlank() || !User.isValidEmail(email));
-
-        System.out.print("Enter your password: ");
-        String password;
-        do {
-            password = Menu.getStringValue();
-        } while (password.isBlank());
-
-        currentUser = Administrator.login(users, email, password);
-        choice = Choice.ADMIN_MENU;
-    }
-
-    private void createAccount() {
-        System.out.println("Create Account Menu:");
-        System.out.print("Enter your first name: ");
-        String firstName;
-        do {
-            firstName = Menu.getStringValue();
-        } while (firstName.isBlank());
-
-        System.out.print("Enter your last name: ");
-        String lastName;
-        do {
-            lastName = Menu.getStringValue();
-        } while (lastName.isBlank());
-
-        System.out.print("Enter your email: ");
-        String email;
-        do {
-            email = Menu.getStringValue();
-            if (email.isBlank() || !User.isValidEmail(email))
-                System.out.println("Invalid email format. Please enter a valid email: ");
-        } while (email.isBlank() || !User.isValidEmail(email));
-
-        System.out.print("Enter your pseudo: ");
-        String pseudo;
-        do {
-            pseudo = Menu.getStringValue();
-        } while (pseudo.isBlank());
-
-        System.out.print("Enter your password: ");
-        String password;
-        do {
-            password = Menu.getStringValue();
-        } while (password.isBlank());
-
-        currentUser = new Subscribed(firstName, lastName, email, pseudo, password);
-        users.add(currentUser);
-    }
-
-    private void newVisistor() {
-        System.out.println("Welcome Visitor! You can listen to music but you won't be able to create playlists or view subscription details. Enjoy!");
-        try {
-            Thread.sleep(2000);
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
-        visitors = new Visitor();
-    }
-
-    private void mainMenu() {
-        if (currentUser != null) Menu.showMainMenu(currentUser.getFirstName());
-        else Menu.showMainMenu();
-        switch (Menu.getIntValue()) {
-            case 1 -> {
-                Menu.clearScreen();
-                Menu.showLoginMenu();
-                choice = switch (Menu.getIntValue()) {
-                    case 1 -> Choice.ADMIN_LOGIN;
-                    case 2 -> Choice.SUBSCRIBED_LOGIN;
-                    case 4 -> Choice.EXIT;
-                    default -> Choice.MAIN_MENU;
-                };
-            }
-            case 2 -> choice = Choice.NEW_SUBSCRIPTION_MENU;
-            case 3 -> choice = Choice.VISITOR_LOGIN;
-            case 4 -> choice = Choice.EXIT;
-            default -> System.out.println("Invalid choice. Please try again.");
-        }
     }
 
     public File getDirectory() {
@@ -242,6 +126,35 @@ public class Software {
                 System.out.println("Creating " + key + " directory...");
                 new File(this.getDirectory(), value).mkdirs();
             }
+        });
+
+    }
+
+    private void saveFile() {
+        users.forEach(user -> {
+            if (user instanceof Subscribed) {
+                Subscribed subscribed = (Subscribed) user;
+                fileManager.getJsonManager().save(new File(this.getDirectory(), files.get("Subscribed") + subscribed.getPseudo() + ".json"), serializer.getSubscribedSerializer().serialize(subscribed));
+            } else if (user instanceof Administrator) {
+                Administrator administrator = (Administrator) user;
+                fileManager.getJsonManager().save(new File(this.getDirectory(), files.get("Administrator") + administrator.getPseudo() + ".json"), serializer.getAdministratorSerializer().serialize(administrator));
+            }
+        });
+
+        playlists.forEach(playlist -> {
+            fileManager.getJsonManager().save(new File(this.getDirectory(), files.get("Playlist") + playlist.getName() + ".json"), serializer.getPlaylistSerializer().serialize(playlist));
+        });
+        groups.forEach(group -> {
+            fileManager.getJsonManager().save(new File(this.getDirectory(), files.get("Group") + group.getName() + ".json"), serializer.getGroupSerializer().serialize(group));
+        });
+        solos.forEach(solo -> {
+            fileManager.getJsonManager().save(new File(this.getDirectory(), files.get("Solo") + solo.getName() + ".json"), serializer.getSoloSerializer().serialize(solo));
+        });
+        albums.forEach(album -> {
+            fileManager.getJsonManager().save(new File(this.getDirectory(), files.get("Albums") + album.getName() + ".json"), serializer.getAlbumsSerializer().serialize(album));
+        });
+        tracks.forEach(track -> {
+            fileManager.getJsonManager().save(new File(this.getDirectory(), files.get("Tracks") + track.getName() + ".json"), serializer.getTrackSerializer().serialize(track));
         });
 
     }

@@ -6,6 +6,7 @@ out/
 /.idea
 Raspic.iml
 /target
+/Data
 ### Eclipse ###
 .apt_generated
 .classpath
