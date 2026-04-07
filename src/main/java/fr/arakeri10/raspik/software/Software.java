@@ -58,17 +58,15 @@ public class Software {
                     Menu.clearScreen();
                     break;
                 case ADMIN_LOGIN:
-                    currentUser = administratorlogin();
-                    choice = Choice.ADMIN_MENU;
+                    administratorlogin();
                     Menu.clearScreen();
                     break;
                 case SUBSCRIBED_LOGIN:
-                    currentUser = subscribedlogin();
-                    choice = Choice.SUBSCRIBED_MENU;
+                    subscribedlogin();
                     Menu.clearScreen();
                     break;
                 case VISITOR_LOGIN:
-                    visitors = newVisistor();
+                    newVisistor();
                     choice = Choice.VISITOR_MENU;
                     Menu.clearScreen();
                     break;
@@ -80,6 +78,7 @@ public class Software {
                 case EXIT:
                     Menu.clearScreen();
                     System.exit(0);
+                    break;
                 default:
                     choice = Choice.MAIN_MENU;
                     Menu.clearScreen();
@@ -99,7 +98,7 @@ public class Software {
 
     }
 
-    private Subscribed subscribedlogin() {
+    private void subscribedlogin() {
         System.out.println("Login Menu:");
         System.out.print("Enter your email: ");
         String email;
@@ -115,10 +114,11 @@ public class Software {
             password = Menu.getStringValue();
         } while (password.isBlank());
 
-        return Subscribed.login(users, email, password);
+        currentUser = Subscribed.login(users, email, password);
+        choice = Choice.SUBSCRIBED_MENU;
     }
 
-    private Administrator administratorlogin() {
+    private void administratorlogin() {
         System.out.println("Admin Login Menu:");
         System.out.print("Enter your email: ");
         String email;
@@ -134,7 +134,8 @@ public class Software {
             password = Menu.getStringValue();
         } while (password.isBlank());
 
-        return Administrator.login(users, email, password);
+        currentUser = Administrator.login(users, email, password);
+        choice = Choice.ADMIN_MENU;
     }
 
     private void createAccount() {
@@ -175,21 +176,21 @@ public class Software {
         users.add(currentUser);
     }
 
-    private Visitor newVisistor() {
+    private void newVisistor() {
         System.out.println("Welcome Visitor! You can listen to music but you won't be able to create playlists or view subscription details. Enjoy!");
         try {
             Thread.sleep(2000);
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
-        return new Visitor();
+        visitors = new Visitor();
     }
 
     private void mainMenu() {
         if (currentUser != null) Menu.showMainMenu(currentUser.getFirstName());
         else Menu.showMainMenu();
         switch (Menu.getIntValue()) {
-            case 1:
+            case 1 -> {
                 Menu.clearScreen();
                 Menu.showLoginMenu();
                 choice = switch (Menu.getIntValue()) {
@@ -198,18 +199,16 @@ public class Software {
                     case 4 -> Choice.EXIT;
                     default -> Choice.MAIN_MENU;
                 };
-                break;
-            case 2:
+            }
+
+            case 2 -> {
                 choice = Choice.NEW_SUBSCRIPTION_MENU;
-                break;
-            case 3:
-                choice = Choice.VISITOR_LOGIN;
-                break;
-            case 4:
-                choice = Choice.EXIT;
-                break;
-            default:
-                System.out.println("Invalid choice. Please try again.");
+                Menu.clearScreen();
+                createAccount();
+            }
+            case 3 -> choice = Choice.VISITOR_LOGIN;
+            case 4 -> choice = Choice.EXIT;
+            default -> System.out.println("Invalid choice. Please try again.");
         }
     }
 
