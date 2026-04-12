@@ -10,5 +10,6 @@ public enum Choice {
     SUBSCRIBED_MENU,
     VISITOR_MENU,
     NEW_SUBSCRIPTION_MENU,
+    CATALOGUE_MENU,
     EXIT;
 }

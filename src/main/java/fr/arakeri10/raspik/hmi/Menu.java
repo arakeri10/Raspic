@@ -1,4 +1,7 @@
-package fr.arakeri10.raspik.gui;
+package fr.arakeri10.raspik.hmi;
+
+import fr.arakeri10.raspik.users.Subscribed;
+import fr.arakeri10.raspik.users.Visitor;
 
 import java.util.Scanner;
 
@@ -51,7 +54,7 @@ public class Menu {
 
     public static void showVisitorMenu() {
         System.out.println("Visitor Menu:");
-        System.out.println("1. Listen to music");
+        System.out.println("1. Show Music Library");
         System.out.println("2. Return to main menu");
         System.out.print("Enter your choice: ");
     }
@@ -74,6 +77,24 @@ public class Menu {
         System.out.println("4. View statistics");
         System.out.println("5. log out");
         System.out.print("Enter your choice: ");
+    }
+
+    public static void showCatalogueMenu(Visitor visitor) {
+        System.out.println("Catalogue Menu:");
+        System.out.println("1. Find an track");
+        System.out.println("2. Find an album");
+        System.out.println("3. Find an artist");
+        System.out.println("4. Find a group");
+        System.out.println("5. Return to Visitor Menu");
+    }
+
+    public static void showCatalogueMenu(Subscribed subscribed) {
+        System.out.println("Catalogue Menu:");
+        System.out.println("1. Find an track");
+        System.out.println("2. Find an album");
+        System.out.println("3. Find an artist");
+        System.out.println("4. Find a group");
+        System.out.println("5. Return to Subscriber Menu");
     }
 
     public static void clearScreen() {

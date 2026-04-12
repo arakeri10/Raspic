@@ -2,7 +2,7 @@ package fr.arakeri10.raspik.users;
 
 public abstract class User {
 
-    private static int userID = 0;
+    protected static int userID = 0;
 
     private String firstName;
     private String lastName;
@@ -98,6 +98,10 @@ public abstract class User {
                 ", email='" + email + '\'' +
                 ", pseudo='" + pseudo + '\'' +
                 '}';
+    }
+
+    public int getUserID() {
+        return userID;
     }
 
 }

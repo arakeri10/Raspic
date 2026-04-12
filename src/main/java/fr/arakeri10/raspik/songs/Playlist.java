@@ -12,11 +12,11 @@ public class Playlist {
 
     private String name;
     private String description;
-    private ArrayList<String> author;
+    private ArrayList<Integer> author;
 
     private ArrayList<String> tracks;
 
-     public Playlist(String name, String description, String author) {
+     public Playlist(String name, String description, int author) {
         this.name = name;
         this.description = description;
         this.author = new ArrayList<>();
@@ -43,7 +43,7 @@ public class Playlist {
         return description;
     }
 
-     public ArrayList<String> getAuthor() {
+     public ArrayList<Integer> getAuthor() {
         return author;
     }
 
@@ -51,7 +51,7 @@ public class Playlist {
         return tracks;
     }
 
-    public void addAuthor(String author) {
+    public void addAuthor(int author) {
         if (!this.author.contains(author)) this.author.add(author);
     }
 

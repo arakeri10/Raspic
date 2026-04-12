@@ -1,14 +1,14 @@
 package fr.arakeri10.raspik.software;
 
-import fr.arakeri10.raspik.gui.Menu;
+import fr.arakeri10.raspik.hmi.Menu;
 import fr.arakeri10.raspik.ressouces.Choice;
+import fr.arakeri10.raspik.songs.Playlist;
 import fr.arakeri10.raspik.users.Administrator;
 import fr.arakeri10.raspik.users.Subscribed;
 import fr.arakeri10.raspik.users.User;
 import fr.arakeri10.raspik.users.Visitor;
 
 import java.util.ArrayList;
-import java.util.concurrent.Flow;
 
 public class MenuManager {
 
@@ -57,6 +57,7 @@ public class MenuManager {
         } while (password.isBlank());
 
         currentUser = Administrator.login(users, email, password);
+        visitors = null;
         choice = Choice.ADMIN_MENU;
     }
 
@@ -106,6 +107,53 @@ public class MenuManager {
             throw new RuntimeException(e);
         }
         visitors = new Visitor();
+        currentUser = null;
+    }
+
+    public void catalogueMenu() {
+        if (visitors != null) Menu.showCatalogueMenu(visitors);
+        else if (currentUser != null) Menu.showCatalogueMenu((Subscribed) currentUser);
+
+        switch (Menu.getIntValue()) {
+            case 1:
+                // TODO Find track
+                break;
+            case 2:
+                // TODO find albums
+                break;
+            case 3:
+                // TODO find artist
+                break;
+            case 4:
+                // TODO find group
+                break;
+            default:
+                choice = Choice.SUBSCRIBED_MENU;
+
+        }
+
+    }
+
+    public void VisitorMenu() {
+        if (Menu.getIntValue() == 1) choice = Choice.CATALOGUE_MENU;
+        else choice = Choice.MAIN_MENU;
+    }
+
+    public void SubscriptionMenu() {
+        Menu.showSubscribedMenu();
+        switch (Menu.getIntValue()) {
+            case 1:
+                Menu.showCatalogueMenu((Subscribed) currentUser);
+                break;
+            case 2:
+                break;
+            case 3:
+                break;
+            case 4:
+                break;
+            default:
+                choice = Choice.MAIN_MENU;
+        }
     }
 
     public void mainMenu() {
@@ -127,6 +175,30 @@ public class MenuManager {
             case 4 -> choice = Choice.EXIT;
             default -> System.out.println("Invalid choice. Please try again.");
         }
+    }
+
+    public void createPlaylist() {
+        Subscribed subscribed = (Subscribed) currentUser;
+        System.out.println("Create Playlist Menu:");
+        System.out.print("Enter your playlist name: ");
+        String playlistName;
+        do {
+            playlistName = Menu.getStringValue();
+        }  while (playlistName.isBlank());
+
+        String description;
+        do {
+            description = Menu.getStringValue();
+        } while (description.isBlank());
+
+        subscribed.addPlaylist(new Playlist(playlistName, description, subscribed.getUserID()));
+    }
+
+    public void editPlaylist() {
+        Subscribed subscribed = (Subscribed) currentUser;
+        System.out.println("Edit Playlist Menu:");
+
+
     }
 
     public Choice getChoice() {

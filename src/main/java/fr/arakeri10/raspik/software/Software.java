@@ -4,7 +4,7 @@ import fr.arakeri10.raspik.artist.Group;
 import fr.arakeri10.raspik.artist.Solo;
 import fr.arakeri10.raspik.data.fileManager.FileManager;
 import fr.arakeri10.raspik.data.serializer.Serializer;
-import fr.arakeri10.raspik.gui.Menu;
+import fr.arakeri10.raspik.hmi.Menu;
 import fr.arakeri10.raspik.ressouces.Choice;
 import fr.arakeri10.raspik.songs.Albums;
 import fr.arakeri10.raspik.songs.Playlist;
@@ -55,50 +55,47 @@ public class Software {
             switch (menuManager.getChoice()) {
                 case Choice.MAIN_MENU:
                     menuManager.mainMenu();
-                    Menu.clearScreen();
                     break;
                 case ADMIN_MENU:
-                    Menu.clearScreen();
                     Menu.showAdminMenu();
+                    // TODO faire la récupération de data
                     break;
                 case SUBSCRIBED_MENU:
-                    Menu.clearScreen();
                     Menu.showSubscribedMenu();
+                    // TODO faire la récupération de data
                     break;
                 case VISITOR_MENU:
-                    Menu.clearScreen();
                     Menu.showVisitorMenu();
+                    menuManager.VisitorMenu();
                     break;
                 case ADMIN_LOGIN:
                     menuManager.administratorlogin(users);
-                    Menu.clearScreen();
                     menuManager.setChoice(Choice.ADMIN_MENU);
                     break;
                 case SUBSCRIBED_LOGIN:
                     menuManager.subscribedlogin(users);
-                    Menu.clearScreen();
                     menuManager.setChoice(Choice.SUBSCRIBED_MENU);
                     break;
                 case VISITOR_LOGIN:
                     menuManager.newVisistor();
                     menuManager.setChoice(Choice.VISITOR_MENU);
-                    Menu.clearScreen();
                     break;
                 case NEW_SUBSCRIPTION_MENU:
                     menuManager.createAccount();
-                    Menu.clearScreen();
                     menuManager.setChoice(Choice.SUBSCRIBED_MENU);
                     users.add(menuManager.getCurrentUser());
                     break;
+                case CATALOGUE_MENU:
+                    menuManager.catalogueMenu();
+                    break;
                 case EXIT:
-                    Menu.clearScreen();
                     System.exit(0);
                     break;
                 default:
                     menuManager.setChoice(Choice.MAIN_MENU);
-                    Menu.clearScreen();
                     break;
             }
+            Menu.clearScreen();
 
         }
 
