@@ -29,9 +29,7 @@ public class Software {
     private ArrayList<Review> reviews;
 
     private MenuManager menuManager = new MenuManager();
-
     private FileManager fileManager = new FileManager();
-
     private Serializer serializer = new Serializer();
 
     private File directory = new File("Data");
@@ -46,217 +44,148 @@ public class Software {
         this.solos = new ArrayList<>();
         this.reviews = new ArrayList<>();
 
-        this.users.add(new Administrator("toto@tata.com", "toto"));
-        this.users.add(new Subscribed("titi@tata.com", "toto"));
-
-        this.tracks.add(new Track("Track 1", 10, "Artist 1"));
-        this.tracks.add(new Track("Track 2", 10, "Artist 2"));
-        this.tracks.add(new Track("Track 3", 10, "Artist 3"));
-        this.tracks.add(new Track("Track 4", 10, "Artist 4"));
-
-        this.solos.add(new Solo("Artist 1", "Description of Artist 1"));
-
-        this.solos.add(new Solo("Artist 2", "Description of Artist 2"));
-        this.solos.add(new Solo("Artist 3", "Description of Artist 3"));
-        this.groups.add(new Group("Group 1", "Description of Group 1"));
-        this.groups.get(0).addMember(this.solos.get(1));
-        this.groups.get(0).addMember(this.solos.get(2));
-
-        System.out.println(this.tracks.get(0));
-        System.out.println(this.tracks.get(1));
-
-        this.albums.add(new Albums("Album 1", "Description", this.solos.get(0)));
-        this.albums.get(0).addTrack(this.tracks.get(0).getName());
-        this.albums.add(new Albums("Album 2", "Description", this.groups.get(0)));
-        this.albums.get(1).addTrack(this.tracks.get(1).getName());
-        this.albums.get(1).addTrack(this.tracks.get(2).getName());
-
-
-        this.tracks.add(new Track("Track 2", 10, "Artist 2"));
-
         initFile();
+        loadFile();
 
+        // Données par défaut si aucune donnée chargée
+        if (users.isEmpty()) {
+            this.users.add(new Administrator("toto@tata.com", "toto"));
+            this.users.add(new Subscribed("titi@tata.com", "toto"));
+        }
+        if (tracks.isEmpty()) {
+            Solo artist1 = new Solo("Artist 1", "Description of Artist 1");
+            Solo artist2 = new Solo("Artist 2", "Description of Artist 2");
+            Solo artist3 = new Solo("Artist 3", "Description of Artist 3");
+            this.solos.add(artist1);
+            this.solos.add(artist2);
+            this.solos.add(artist3);
+
+            Group group1 = new Group("Group 1", "Description of Group 1");
+            group1.addMember(artist2);
+            group1.addMember(artist3);
+            this.groups.add(group1);
+
+            Track t1 = new Track("Track 1", 180, "Artist 1");
+            Track t2 = new Track("Track 2", 210, "Artist 2");
+            Track t3 = new Track("Track 3", 195, "Artist 3");
+            Track t4 = new Track("Track 4", 240, "Artist 1");
+            this.tracks.add(t1);
+            this.tracks.add(t2);
+            this.tracks.add(t3);
+            this.tracks.add(t4);
+
+            Albums album1 = new Albums("Album 1", "First album", artist1);
+            album1.addTrack(t1.getName());
+            album1.addTrack(t4.getName());
+            artist1.getAlbums().add(album1);
+
+            Albums album2 = new Albums("Album 2", "Group album", group1);
+            album2.addTrack(t2.getName());
+            album2.addTrack(t3.getName());
+
+            this.albums.add(album1);
+            this.albums.add(album2);
+        }
     }
 
     public void run() {
         Menu.clearScreen();
         while (menuManager.getChoice() != Choice.EXIT) {
             switch (menuManager.getChoice()) {
-                case MAIN_MENU:
-                    menuManager.mainMenu();
-                    break;
-                case ADMIN_MENU:
-                    Menu.showAdminMenu();
-                    switch (Menu.getIntValue()) {
-                        case 1:
-                            // TODO manage artists
-                            break;
-                        case 2:
-                            // TODO manage albums
-                            break;
-                        case 3:
-                            // TODO manage tracks
-                            break;
-                        case 4:
-                            // TODO view statistics
-                            break;
-                        case 5:
-                            menuManager.viewAllReviews(this);
-                            break;
-                        case 6:
-                            menuManager.setCurrentUser(null);
-                            menuManager.setChoice(Choice.MAIN_MENU);
-                            break;
-                        default:
-                            menuManager.setChoice(Choice.ADMIN_MENU);
-                    }
-                    break;
-                case SUBSCRIBED_MENU:
-                    menuManager.SubscriptionMenu(this);
-                    break;
-                case VISITOR_MENU:
-                    Menu.showVisitorMenu();
-                    menuManager.VisitorMenu();
-                    break;
-                case ADMIN_LOGIN:
-                    menuManager.administratorlogin(users);
-                    break;
-                case SUBSCRIBED_LOGIN:
-                    menuManager.subscribedlogin(users);
-                    break;
-                case VISITOR_LOGIN:
-                    menuManager.newVisistor();
+                case MAIN_MENU -> menuManager.mainMenu();
+                case ADMIN_MENU -> menuManager.adminMenu(this);
+                case SUBSCRIBED_MENU -> menuManager.subscriptionMenu(this);
+                case VISITOR_MENU -> menuManager.visitorMenu();
+                case ADMIN_LOGIN -> menuManager.administratorlogin(users);
+                case SUBSCRIBED_LOGIN -> menuManager.subscribedlogin(users);
+                case VISITOR_LOGIN -> {
+                    menuManager.newVisitor();
                     menuManager.setChoice(Choice.VISITOR_MENU);
-                    break;
-                case NEW_SUBSCRIPTION_MENU:
+                }
+                case NEW_SUBSCRIPTION_MENU -> {
                     menuManager.createAccount();
-                    menuManager.setChoice(Choice.SUBSCRIBED_MENU);
-                    users.add(menuManager.getCurrentUser());
-                    break;
-                case CATALOGUE_MENU:
-                    menuManager.catalogueMenu(this);
-                    break;
-                case COLLABORATIVE_PLAYLIST_MENU:
-                    menuManager.collaborativePlaylistMenu(this);
-                    break;
-                case EXIT:
-                    System.exit(0);
-                    break;
-                default:
-                    menuManager.setChoice(Choice.MAIN_MENU);
-                    break;
+                    if (menuManager.getCurrentUser() != null) {
+                        users.add(menuManager.getCurrentUser());
+                        menuManager.setChoice(Choice.SUBSCRIBED_MENU);
+                    } else {
+                        menuManager.setChoice(Choice.MAIN_MENU);
+                    }
+                }
+                case CATALOGUE_MENU -> menuManager.catalogueMenu(this);
+                case COLLABORATIVE_PLAYLIST_MENU -> menuManager.collaborativePlaylistMenu(this);
+                case EXIT -> { /* sort de la boucle */ }
+                default -> menuManager.setChoice(Choice.MAIN_MENU);
             }
-            Menu.clearScreen();
         }
-
         saveFile();
+        System.out.println("Goodbye! Data saved.");
     }
 
     // ==================== Recherche ====================
 
     public Track getTrack(int trackNumber) {
-        for (Track track : tracks) {
+        for (Track track : tracks)
             if (track.getTrackID() == trackNumber) return track;
-        }
         return null;
     }
 
     public Track getTrack(String trackName) {
-        for (Track track : tracks) {
+        for (Track track : tracks)
             if (track.getName().equalsIgnoreCase(trackName)) return track;
-        }
         return null;
     }
 
     public Albums getAlbum(int albumNumber) {
-        for (Albums album : albums) {
+        for (Albums album : albums)
             if (album.getAlbumID() == albumNumber) return album;
-        }
         return null;
     }
 
     public Albums getAlbum(String albumName) {
-        for (Albums album : albums) {
+        for (Albums album : albums)
             if (album.getName().equalsIgnoreCase(albumName)) return album;
-        }
         return null;
     }
 
     public Group getGroup(int groupNumber) {
-        for (Group group : groups) {
+        for (Group group : groups)
             if (group.getGroupID() == groupNumber) return group;
-        }
         return null;
     }
 
     public Group getGroup(String groupName) {
-        for (Group group : groups) {
+        for (Group group : groups)
             if (group.getName().equalsIgnoreCase(groupName)) return group;
-        }
         return null;
     }
 
     public Solo getSolo(int soloID) {
-        for (Solo solo : solos) {
+        for (Solo solo : solos)
             if (solo.getSoloID() == soloID) return solo;
-        }
         return null;
     }
 
     public Solo getSolo(String soloName) {
-        for (Solo solo : solos) {
+        for (Solo solo : solos)
             if (solo.getName().equalsIgnoreCase(soloName)) return solo;
-        }
         return null;
     }
 
     // ==================== Getters ====================
 
-    public File getDirectory() {
-        return this.directory;
-    }
+    public File getDirectory() { return this.directory; }
+    public ArrayList<User> getUsers() { return users; }
+    public ArrayList<Albums> getAlbums() { return albums; }
+    public ArrayList<Track> getTracks() { return tracks; }
+    public ArrayList<Playlist> getPlaylists() { return playlists; }
+    public ArrayList<Group> getGroups() { return groups; }
+    public ArrayList<Solo> getSolos() { return solos; }
+    public ArrayList<Review> getReviews() { return reviews; }
+    public Serializer getSerializer() { return serializer; }
+    public FileManager getFileManager() { return fileManager; }
+    public HashMap<String, String> getFiles() { return files; }
 
-    public ArrayList<User> getUsers() {
-        return users;
-    }
-
-    public ArrayList<Albums> getAlbums() {
-        return albums;
-    }
-
-    public ArrayList<Track> getTracks() {
-        return tracks;
-    }
-
-    public ArrayList<Playlist> getPlaylists() {
-        return playlists;
-    }
-
-    public ArrayList<Group> getGroups() {
-        return groups;
-    }
-
-    public ArrayList<Solo> getSolos() {
-        return solos;
-    }
-
-    public ArrayList<Review> getReviews() {
-        return reviews;
-    }
-
-    public Serializer getSerializer() {
-        return serializer;
-    }
-
-    public FileManager getFileManager() {
-        return fileManager;
-    }
-
-    public HashMap<String, String> getFiles() {
-        return files;
-    }
-
-    // ==================== Init & Save ====================
+    // ==================== Init, Load, Save ====================
 
     private void initFile() {
         files.put("Subscribed", "user/Subscribed/");
@@ -269,62 +198,158 @@ public class Software {
         files.put("Reviews", "song/Reviews/");
 
         files.forEach((key, value) -> {
-            System.out.println("Initializing " + key + " directory...");
-            if (!new File(this.getDirectory(), value).exists()) {
-                System.out.println("Creating " + key + " directory...");
-                new File(this.getDirectory(), value).mkdirs();
-            }
-        });
-    }
-
-    private void saveFile() {
-        users.forEach(user -> {
-            if (user instanceof Subscribed) {
-                Subscribed subscribed = (Subscribed) user;
-                fileManager.getJsonManager().save(
-                        new File(this.getDirectory(), files.get("Subscribed") + subscribed.getPseudo() + ".json"),
-                        serializer.getSubscribedSerializer().serialize(subscribed));
-            } else if (user instanceof Administrator) {
-                Administrator administrator = (Administrator) user;
-                fileManager.getJsonManager().save(
-                        new File(this.getDirectory(), files.get("Administrator") + administrator.getPseudo() + ".json"),
-                        serializer.getAdministratorSerializer().serialize(administrator));
-            }
-        });
-
-        playlists.forEach(playlist -> {
-            fileManager.getJsonManager().save(
-                    new File(this.getDirectory(), files.get("Playlist") + playlist.getName() + ".json"),
-                    serializer.getPlaylistSerializer().serialize(playlist));
-        });
-        groups.forEach(group -> {
-            fileManager.getJsonManager().save(
-                    new File(this.getDirectory(), files.get("Group") + group.getName() + ".json"),
-                    serializer.getGroupSerializer().serialize(group));
-        });
-        solos.forEach(solo -> {
-            fileManager.getJsonManager().save(
-                    new File(this.getDirectory(), files.get("Solo") + solo.getName() + ".json"),
-                    serializer.getSoloSerializer().serialize(solo));
-        });
-        albums.forEach(album -> {
-            fileManager.getJsonManager().save(
-                    new File(this.getDirectory(), files.get("Albums") + album.getName() + ".json"),
-                    serializer.getAlbumsSerializer().serialize(album));
-        });
-        tracks.forEach(track -> {
-            fileManager.getJsonManager().save(
-                    new File(this.getDirectory(), files.get("Tracks") + track.getName() + ".json"),
-                    serializer.getTrackSerializer().serialize(track));
-        });
-        reviews.forEach(review -> {
-            fileManager.getJsonManager().save(
-                    new File(this.getDirectory(), files.get("Reviews") + review.getId() + ".json"),
-                    serializer.getReviewSerializer().serialize(review));
+            File dir = new File(this.directory, value);
+            if (!dir.exists()) dir.mkdirs();
         });
     }
 
     private void loadFile() {
-        // TODO load file
+        // Charger les artistes solo
+        File soloDir = new File(directory, files.get("Solo"));
+        File[] soloFiles = soloDir.listFiles((d, name) -> name.endsWith(".json"));
+        if (soloFiles != null) {
+            for (File f : soloFiles) {
+                String json = fileManager.getJsonManager().loadContent(f);
+                if (!json.isBlank()) {
+                    Solo solo = serializer.getSoloSerializer().deserialize(json);
+                    if (solo != null) solos.add(solo);
+                }
+            }
+        }
+
+        // Charger les groupes
+        File groupDir = new File(directory, files.get("Group"));
+        File[] groupFiles = groupDir.listFiles((d, name) -> name.endsWith(".json"));
+        if (groupFiles != null) {
+            for (File f : groupFiles) {
+                String json = fileManager.getJsonManager().loadContent(f);
+                if (!json.isBlank()) {
+                    Group group = serializer.getGroupSerializer().deserialize(json);
+                    if (group != null) groups.add(group);
+                }
+            }
+        }
+
+        // Charger les tracks
+        File tracksDir = new File(directory, files.get("Tracks"));
+        File[] trackFiles = tracksDir.listFiles((d, name) -> name.endsWith(".json"));
+        if (trackFiles != null) {
+            for (File f : trackFiles) {
+                String json = fileManager.getJsonManager().loadContent(f);
+                if (!json.isBlank()) {
+                    Track track = serializer.getTrackSerializer().deserialize(json);
+                    if (track != null) tracks.add(track);
+                }
+            }
+        }
+
+        // Charger les albums
+        File albumsDir = new File(directory, files.get("Albums"));
+        File[] albumFiles = albumsDir.listFiles((d, name) -> name.endsWith(".json"));
+        if (albumFiles != null) {
+            for (File f : albumFiles) {
+                String json = fileManager.getJsonManager().loadContent(f);
+                if (!json.isBlank()) {
+                    Albums album = serializer.getAlbumsSerializer().deserialize(json);
+                    if (album != null) albums.add(album);
+                }
+            }
+        }
+
+        // Charger les playlists
+        File playlistDir = new File(directory, files.get("Playlist"));
+        File[] playlistFiles = playlistDir.listFiles((d, name) -> name.endsWith(".json"));
+        if (playlistFiles != null) {
+            for (File f : playlistFiles) {
+                String json = fileManager.getJsonManager().loadContent(f);
+                if (!json.isBlank()) {
+                    Playlist playlist = serializer.getPlaylistSerializer().deserialize(json);
+                    if (playlist != null) playlists.add(playlist);
+                }
+            }
+        }
+
+        // Charger les reviews
+        File reviewDir = new File(directory, files.get("Reviews"));
+        File[] reviewFiles = reviewDir.listFiles((d, name) -> name.endsWith(".json"));
+        if (reviewFiles != null) {
+            for (File f : reviewFiles) {
+                String json = fileManager.getJsonManager().loadContent(f);
+                if (!json.isBlank()) {
+                    Review review = serializer.getReviewSerializer().deserialize(json);
+                    if (review != null) reviews.add(review);
+                }
+            }
+        }
+
+        // Charger les administrateurs
+        File adminDir = new File(directory, files.get("Administrator"));
+        File[] adminFiles = adminDir.listFiles((d, name) -> name.endsWith(".json"));
+        if (adminFiles != null) {
+            for (File f : adminFiles) {
+                String json = fileManager.getJsonManager().loadContent(f);
+                if (!json.isBlank()) {
+                    Administrator admin = serializer.getAdministratorSerializer().deserialize(json);
+                    if (admin != null) users.add(admin);
+                }
+            }
+        }
+
+        // Charger les abonnés
+        File subDir = new File(directory, files.get("Subscribed"));
+        File[] subFiles = subDir.listFiles((d, name) -> name.endsWith(".json"));
+        if (subFiles != null) {
+            for (File f : subFiles) {
+                String json = fileManager.getJsonManager().loadContent(f);
+                if (!json.isBlank()) {
+                    Subscribed sub = serializer.getSubscribedSerializer().deserialize(json);
+                    if (sub != null) users.add(sub);
+                }
+            }
+        }
+
+        // Synchroniser les compteurs d'ID statiques au max chargé
+        Track.syncCounter(tracks);
+        Albums.syncCounter(albums);
+        Playlist.syncCounter(playlists);
+        Review.syncCounter(reviews);
+        Solo.syncCounter(solos);
+        Group.syncCounter(groups);
+        User.syncCounter(users);
+
+        if (!users.isEmpty() || !tracks.isEmpty())
+            System.out.println("[LOAD] Data loaded from disk (" + users.size() + " users, " + tracks.size() + " tracks, " + albums.size() + " albums).");
+    }
+
+    private void saveFile() {
+        users.forEach(user -> {
+            if (user instanceof Subscribed sub) {
+                fileManager.getJsonManager().save(
+                        new File(directory, files.get("Subscribed") + sub.getPseudo() + ".json"),
+                        serializer.getSubscribedSerializer().serialize(sub));
+            } else if (user instanceof Administrator admin) {
+                fileManager.getJsonManager().save(
+                        new File(directory, files.get("Administrator") + admin.getPseudo() + ".json"),
+                        serializer.getAdministratorSerializer().serialize(admin));
+            }
+        });
+        playlists.forEach(p -> fileManager.getJsonManager().save(
+                new File(directory, files.get("Playlist") + p.getName() + ".json"),
+                serializer.getPlaylistSerializer().serialize(p)));
+        groups.forEach(g -> fileManager.getJsonManager().save(
+                new File(directory, files.get("Group") + g.getName() + ".json"),
+                serializer.getGroupSerializer().serialize(g)));
+        solos.forEach(s -> fileManager.getJsonManager().save(
+                new File(directory, files.get("Solo") + s.getName() + ".json"),
+                serializer.getSoloSerializer().serialize(s)));
+        albums.forEach(a -> fileManager.getJsonManager().save(
+                new File(directory, files.get("Albums") + a.getName() + ".json"),
+                serializer.getAlbumsSerializer().serialize(a)));
+        tracks.forEach(t -> fileManager.getJsonManager().save(
+                new File(directory, files.get("Tracks") + t.getName() + ".json"),
+                serializer.getTrackSerializer().serialize(t)));
+        reviews.forEach(r -> fileManager.getJsonManager().save(
+                new File(directory, files.get("Reviews") + r.getId() + ".json"),
+                serializer.getReviewSerializer().serialize(r)));
     }
 }

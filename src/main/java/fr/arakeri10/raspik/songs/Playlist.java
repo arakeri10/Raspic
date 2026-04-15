@@ -37,80 +37,58 @@ public class Playlist {
     }
 
     public void addTrack(String track, int authorID) {
-        if (!this.collaborative && !this.author.contains(authorID)) return;
-        if (this.collaborative && !this.author.contains(authorID)) return;
+        if (!this.author.contains(authorID)) return;
         if (!this.tracks.contains(track)) this.tracks.add(track);
     }
 
-    // Ancienne méthode conservée pour compatibilité
     public void addTrack(String track, String author) {
         if (!this.tracks.contains(track)) this.tracks.add(track);
     }
 
     public void removeTrack(String track, int authorID) {
-        if (!this.collaborative && !this.author.contains(authorID)) return;
-        if (this.collaborative && !this.author.contains(authorID)) return;
+        if (!this.author.contains(authorID)) return;
         this.tracks.remove(track);
     }
 
     public void removeTrack(String track, String author) {
-        if (this.tracks.contains(track)) this.tracks.remove(track);
+        this.tracks.remove(track);
     }
 
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public ArrayList<Integer> getAuthor() {
-        return author;
-    }
-
-    public ArrayList<String> getTracks() {
-        return tracks;
-    }
-
-    public boolean isCollaborative() {
-        return collaborative;
-    }
-
-    public void setCollaborative(boolean collaborative) {
-        this.collaborative = collaborative;
-    }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+    public ArrayList<Integer> getAuthor() { return author; }
+    public ArrayList<String> getTracks() { return tracks; }
+    public boolean isCollaborative() { return collaborative; }
+    public void setCollaborative(boolean collaborative) { this.collaborative = collaborative; }
 
     public void addAuthor(int authorID) {
         if (!this.author.contains(authorID)) this.author.add(authorID);
     }
 
     public void removeAuthor(int authorID) {
-        // On ne peut pas retirer le créateur original (premier de la liste)
         if (this.author.indexOf(authorID) > 0) {
             this.author.remove(Integer.valueOf(authorID));
         }
     }
 
-    // Ancienne méthode conservée pour compatibilité
     public void removeAuthor(String author) {
         this.author.remove(author);
     }
 
-    public int getId() {
-        return id;
-    }
+    public int getId() { return id; }
 
     public boolean isAuthor(int userID) {
         return this.author.contains(userID);
+    }
+
+    public static void syncCounter(ArrayList<Playlist> loaded) {
+        int max = -1;
+        for (Playlist p : loaded) {
+            if (p.id > max) max = p.id;
+        }
+        playlistID = max + 1;
     }
 
     @Override

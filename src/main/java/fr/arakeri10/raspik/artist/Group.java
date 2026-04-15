@@ -19,20 +19,22 @@ public class Group {
         groupID++;
     }
 
-    public String getName() {
-        return name;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public ArrayList<Solo> getMembers() {
-        return members;
-    }
+    public String getName() { return name; }
+    public String getDescription() { return description; }
+    public ArrayList<Solo> getMembers() { return members; }
 
     public void addMember(Solo solo) {
         members.add(solo);
+    }
+
+    public int getGroupID() { return id; }
+
+    public static void syncCounter(ArrayList<Group> loaded) {
+        int max = -1;
+        for (Group g : loaded) {
+            if (g.id > max) max = g.id;
+        }
+        groupID = max + 1;
     }
 
     @Override
@@ -42,9 +44,5 @@ public class Group {
                 ", name='" + name + '\'' +
                 ", description='" + description + '\'' +
                 '}';
-    }
-
-    public int getGroupID() {
-        return id;
     }
 }

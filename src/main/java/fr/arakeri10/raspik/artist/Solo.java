@@ -25,32 +25,30 @@ public class Solo {
         soloID++;
     }
 
-    public Solo(String name){
+    public Solo(String name) {
         this.name = name;
         this.description = "None";
-
         this.albums = new ArrayList<>();
         this.tracks = new ArrayList<>();
-
         this.id = soloID;
-
         soloID++;
     }
 
-    public String getName() {
-        return name;
-    }
+    public String getName() { return name; }
+    public String getDescription() { return description; }
+    public ArrayList<Albums> getAlbums() { return albums; }
+    public ArrayList<Track> getTracks() { return tracks; }
 
-    public String getDescription() {
-        return description;
-    }
+    public static int getSoloID() { return soloID; }
 
-    public ArrayList<Albums> getAlbums() {
-        return albums;
-    }
+    public int getId() { return id; }
 
-    public ArrayList<Track> getTracks() {
-        return tracks;
+    public static void syncCounter(ArrayList<Solo> loaded) {
+        int max = -1;
+        for (Solo s : loaded) {
+            if (s.id > max) max = s.id;
+        }
+        soloID = max + 1;
     }
 
     @Override
@@ -61,9 +59,5 @@ public class Solo {
                 ", albums=" + albums +
                 ", tracks=" + tracks +
                 '}';
-    }
-
-    public static int getSoloID() {
-        return soloID;
     }
 }

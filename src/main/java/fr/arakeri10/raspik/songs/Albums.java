@@ -18,7 +18,7 @@ public class Albums {
 
     private ArrayList<String> tracks;
 
-    public Albums(){
+    public Albums() {
         this.name = "None";
         this.artist = null;
         this.group = null;
@@ -27,7 +27,7 @@ public class Albums {
         albumID++;
     }
 
-     public Albums(String name, String description, Solo artist) {
+    public Albums(String name, String description, Solo artist) {
         this.name = name;
         this.description = description;
         this.artist = artist;
@@ -36,49 +36,57 @@ public class Albums {
         albumID++;
     }
 
-     public Albums(String name, String description, Group group) {
+    public Albums(String name, String description, Group group) {
         this.name = name;
         this.description = description;
         this.group = group;
         this.tracks = new ArrayList<>();
         this.id = albumID;
-         albumID++;
+        albumID++;
     }
 
-      public String getName() {
+    public String getName() {
         return name;
     }
 
-      public String getDescription() {
+    public String getDescription() {
         return description;
     }
 
-      public Solo getArtist() {
+    public Solo getArtist() {
         return artist;
     }
 
-      public Group getGroup() {
+    public Group getGroup() {
         return group;
     }
 
-      public ArrayList<String> getTracks() {
+    public ArrayList<String> getTracks() {
         return tracks;
     }
 
-     public void addTrack(String track) {
-         if (!this.tracks.contains(track))  this.tracks.add(track);
+    public void addTrack(String track) {
+        if (!this.tracks.contains(track)) this.tracks.add(track);
     }
 
-     public void removeTrack(String track) {
-          this.tracks.remove(track);
+    public void removeTrack(String track) {
+        this.tracks.remove(track);
     }
 
     @Override
     public String toString() {
-        return "Album: " + this.name + " | Artist: " + (artist != null ? artist.getName() : group.getName()) + " | Description: " + this.description;
+        return "Album: " + this.name + " | Artist: " + (artist != null ? artist.getName() : group != null ? group.getName() : "?") + " | Description: " + this.description;
     }
 
     public int getAlbumID() {
         return id;
+    }
+
+    public static void syncCounter(ArrayList<Albums> loaded) {
+        int max = -1;
+        for (Albums a : loaded) {
+            if (a.id > max) max = a.id;
+        }
+        albumID = max + 1;
     }
 }
