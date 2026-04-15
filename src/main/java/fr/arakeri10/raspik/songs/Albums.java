@@ -8,6 +8,7 @@ import java.util.ArrayList;
 public class Albums {
 
     private static int albumID = 0;
+    private final int id;
 
     private String name;
     private String description;
@@ -22,6 +23,8 @@ public class Albums {
         this.artist = null;
         this.group = null;
         this.tracks = new ArrayList<>();
+        this.id = albumID;
+        albumID++;
     }
 
      public Albums(String name, String description, Solo artist) {
@@ -29,6 +32,7 @@ public class Albums {
         this.description = description;
         this.artist = artist;
         this.tracks = new ArrayList<>();
+        this.id = albumID;
         albumID++;
     }
 
@@ -37,6 +41,7 @@ public class Albums {
         this.description = description;
         this.group = group;
         this.tracks = new ArrayList<>();
+        this.id = albumID;
          albumID++;
     }
 
@@ -74,6 +79,6 @@ public class Albums {
     }
 
     public int getAlbumID() {
-        return albumID;
+        return id;
     }
 }
