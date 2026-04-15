@@ -17,8 +17,8 @@ public class Review {
         this.authorPseudo = authorPseudo;
         this.comment = comment;
         this.rating = Math.max(1, Math.min(5, rating));
-        reviewID++;
         this.id = reviewID;
+        reviewID++;
     }
 
     public int getId() {

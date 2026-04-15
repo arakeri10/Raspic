@@ -49,7 +49,33 @@ public class Software {
         this.users.add(new Administrator("toto@tata.com", "toto"));
         this.users.add(new Subscribed("titi@tata.com", "toto"));
 
+        this.tracks.add(new Track("Track 1", 10, "Artist 1"));
+        this.tracks.add(new Track("Track 2", 10, "Artist 2"));
+        this.tracks.add(new Track("Track 3", 10, "Artist 3"));
+        this.tracks.add(new Track("Track 4", 10, "Artist 4"));
+
+        this.solos.add(new Solo("Artist 1", "Description of Artist 1"));
+
+        this.solos.add(new Solo("Artist 2", "Description of Artist 2"));
+        this.solos.add(new Solo("Artist 3", "Description of Artist 3"));
+        this.groups.add(new Group("Group 1", "Description of Group 1"));
+        this.groups.get(0).addMember(this.solos.get(1));
+        this.groups.get(0).addMember(this.solos.get(2));
+
+        System.out.println(this.tracks.get(0));
+        System.out.println(this.tracks.get(1));
+
+        this.albums.add(new Albums("Album 1", "Description", this.solos.get(0)));
+        this.albums.get(0).addTrack(this.tracks.get(0).getName());
+        this.albums.add(new Albums("Album 2", "Description", this.groups.get(0)));
+        this.albums.get(1).addTrack(this.tracks.get(1).getName());
+        this.albums.get(1).addTrack(this.tracks.get(2).getName());
+
+
+        this.tracks.add(new Track("Track 2", 10, "Artist 2"));
+
         initFile();
+
     }
 
     public void run() {
@@ -296,5 +322,9 @@ public class Software {
                     new File(this.getDirectory(), files.get("Reviews") + review.getId() + ".json"),
                     serializer.getReviewSerializer().serialize(review));
         });
+    }
+
+    private void loadFile() {
+        // TODO load file
     }
 }

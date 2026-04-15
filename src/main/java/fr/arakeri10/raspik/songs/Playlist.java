@@ -21,8 +21,8 @@ public class Playlist {
         this.author.add(author);
         this.tracks = new ArrayList<>();
         this.collaborative = false;
-        playlistID++;
         this.id = playlistID;
+        playlistID++;
     }
 
     public Playlist(String name, String description, int author, boolean collaborative) {
@@ -32,8 +32,8 @@ public class Playlist {
         this.author.add(author);
         this.tracks = new ArrayList<>();
         this.collaborative = collaborative;
-        playlistID++;
         this.id = playlistID;
+        playlistID++;
     }
 
     public void addTrack(String track, int authorID) {

@@ -397,8 +397,7 @@ public class SoftwareGUI extends Application {
         VBox info = new VBox(3);
         Label name = new Label(track.getName());
         name.setStyle("-fx-text-fill: " + TEXT_COLOR + "; -fx-font-size: 14; -fx-font-weight: bold;");
-        Label details = new Label("Artist: " + track.getArtist() + " | Album: " + track.getAlbum() +
-                " | Duration: " + track.getDuration() + "s");
+        Label details = new Label("Artist: " + track.getArtist() + " | Duration: " + track.getDuration() + "s");
         details.setStyle("-fx-text-fill: " + TEXT_MUTED + "; -fx-font-size: 11;");
 
         // Note moyenne
