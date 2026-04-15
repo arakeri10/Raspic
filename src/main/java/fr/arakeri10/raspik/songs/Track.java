@@ -3,36 +3,27 @@ package fr.arakeri10.raspik.songs;
 public class Track {
 
     private static int trackID = 0;
+    private final int tid;
 
     private final String name;
     private final int duration; // in seconds
     private final String artist;
-    private final String album;
 
 
-    public Track(String name, int duration, String artist, String album) {
+    public Track(String name, int duration, String artist) {
         this.name = name;
         this.duration = duration;
         this.artist = artist;
-        this.album = album;
+        this.tid = trackID;
         trackID++;
     }
 
     public Track(String name, int duration){
         this.name = name;
         this.duration = duration;
-        this.album = null;
         this.artist = null;
+        this.tid = trackID;
         trackID++;
-    }
-
-    public Track(String name, int duration, String artist){
-        this.name = name;
-        this.duration = duration;
-        this.artist = artist;
-        this.album = null;
-        trackID++;
-
     }
 
     public void play() {
@@ -59,15 +50,8 @@ public class Track {
         return artist;
     }
 
-    public String getAlbum() {
-        if (album == null) {
-            return "";
-        }
-        return album;
-    }
-
     public int getTrackID() {
-        return trackID;
+        return tid;
     }
 
     @Override
@@ -76,8 +60,7 @@ public class Track {
                 "name='" + name + '\'' +
                 ", duration=" + duration +
                 ", artist='" + artist + '\'' +
-                ", album='" + album + '\'' +
-                ", trackID=" + trackID +
+                ", trackID=" + tid +
                 '}';
     }
 

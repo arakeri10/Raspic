@@ -5,6 +5,7 @@ import java.util.ArrayList;
 public class Group {
 
     private static int groupID = 0;
+    private final int id;
 
     private final ArrayList<Solo> members;
     private final String name;
@@ -14,6 +15,7 @@ public class Group {
         this.name = name;
         this.description = description;
         this.members = new ArrayList<>();
+        this.id = groupID;
         groupID++;
     }
 
@@ -43,6 +45,6 @@ public class Group {
     }
 
     public int getGroupID() {
-        return groupID;
+        return id;
     }
 }
