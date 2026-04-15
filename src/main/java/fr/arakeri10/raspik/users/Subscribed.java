@@ -16,6 +16,12 @@ public class Subscribed extends User {
         history = new ArrayList<>();
     }
 
+    public Subscribed(String email, String password){
+        super("User", "User", email, "User", password);
+        playlists = new ArrayList<>();
+        history = new ArrayList<>();
+    }
+
     public Subscribed(String firstName, String lastName, String email, String pseudo, String password) {
         super(firstName, lastName, email, pseudo, password);
         history = new ArrayList<>();
