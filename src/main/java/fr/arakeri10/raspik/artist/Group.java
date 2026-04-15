@@ -4,6 +4,8 @@ import java.util.ArrayList;
 
 public class Group {
 
+    private static int groupID = 0;
+
     private final ArrayList<Solo> members;
     private final String name;
     private final String description;
@@ -12,6 +14,7 @@ public class Group {
         this.name = name;
         this.description = description;
         this.members = new ArrayList<>();
+        groupID++;
     }
 
     public String getName() {
@@ -37,5 +40,9 @@ public class Group {
                 ", name='" + name + '\'' +
                 ", description='" + description + '\'' +
                 '}';
+    }
+
+    public int getGroupID() {
+        return groupID;
     }
 }

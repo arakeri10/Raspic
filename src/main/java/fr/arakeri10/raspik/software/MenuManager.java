@@ -3,6 +3,7 @@ package fr.arakeri10.raspik.software;
 import fr.arakeri10.raspik.hmi.Menu;
 import fr.arakeri10.raspik.ressouces.Choice;
 import fr.arakeri10.raspik.songs.Playlist;
+import fr.arakeri10.raspik.songs.Track;
 import fr.arakeri10.raspik.users.Administrator;
 import fr.arakeri10.raspik.users.Subscribed;
 import fr.arakeri10.raspik.users.User;
@@ -110,13 +111,29 @@ public class MenuManager {
         currentUser = null;
     }
 
-    public void catalogueMenu() {
+    public void catalogueMenu(Software software) {
         if (visitors != null) Menu.showCatalogueMenu(visitors);
         else if (currentUser != null) Menu.showCatalogueMenu((Subscribed) currentUser);
 
         switch (Menu.getIntValue()) {
             case 1:
-                // TODO Find track
+                System.out.println("Find a track by ? :");
+                System.out.println("1. Track name");
+                System.out.println("2. Track ID");
+                switch (Menu.getIntValue()) {
+                    case 1:
+                        Menu.clearScreen();
+                        System.out.println("Enter the track name: ");
+                        Track track = software.getTrack(Menu.getStringValue());
+                        break;
+                    case 2:
+                        Menu.clearScreen();
+                        System.out.println("Enter the track ID: ");
+                        track = software.getTrack(Menu.getIntValue());
+                        break;
+                    default:
+                        choice = Choice.CATALOGUE_MENU;
+                }
                 break;
             case 2:
                 // TODO find albums
@@ -184,7 +201,7 @@ public class MenuManager {
         String playlistName;
         do {
             playlistName = Menu.getStringValue();
-        }  while (playlistName.isBlank());
+        } while (playlistName.isBlank());
 
         String description;
         do {

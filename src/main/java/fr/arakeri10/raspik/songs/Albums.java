@@ -72,4 +72,8 @@ public class Albums {
     public String toString() {
         return "Album: " + this.name + " | Artist: " + (artist != null ? artist.getName() : group.getName()) + " | Description: " + this.description;
     }
+
+    public int getAlbumID() {
+        return albumID;
+    }
 }

@@ -86,7 +86,7 @@ public class Software {
                     users.add(menuManager.getCurrentUser());
                     break;
                 case CATALOGUE_MENU:
-                    menuManager.catalogueMenu();
+                    menuManager.catalogueMenu(this);
                     break;
                 case EXIT:
                     System.exit(0);
@@ -101,6 +101,62 @@ public class Software {
 
         saveFile();
 
+    }
+
+    public Track getTrack(int trackNumber) {
+        for (Track track : tracks) {
+            if (track.getTrackID() == trackNumber) return track;
+        }
+        return null;
+    }
+
+    public Track getTrack(String trackName) {
+        for (Track track : tracks) {
+            if (track.getName().equals(trackName)) return track;
+        }
+        return null;
+    }
+
+    public Albums getAlbum(int albumNumber) {
+        for (Albums album : albums) {
+            if (album.getAlbumID() == albumNumber) return album;
+        }
+        return null;
+    }
+
+    public Albums getAlbum(String albumName) {
+        for (Albums album : albums) {
+            if (album.getName().equals(albumName)) return album;
+        }
+        return null;
+    }
+
+    public Group getGroup(int groupNumber) {
+        for (Group group : groups) {
+            if (group.getGroupID() == groupNumber) return group;
+        }
+        return null;
+    }
+
+    public Group getGroup(String groupName) {
+        for (Group group : groups) {
+            if (group.getName().equals(groupName)) return group;
+        }
+        return null;
+    }
+
+    public Solo getSolo(int soloID) {
+        for (Solo solo : solos) {
+            if (solo.getSoloID() == soloID) return solo;
+        }
+        return null;
+    }
+
+    public Solo getSolo(String soloName) {
+        for (Solo solo : solos) {
+            if (solo.getName().equals(soloName)) return solo;
+        }
+        return null;
     }
 
     public File getDirectory() {

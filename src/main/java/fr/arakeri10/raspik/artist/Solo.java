@@ -7,6 +7,8 @@ import java.util.ArrayList;
 
 public class Solo {
 
+    private static int soloID = 0;
+
     private String name;
     private String description;
 
@@ -18,6 +20,7 @@ public class Solo {
         this.description = description;
         this.albums = new ArrayList<>();
         this.tracks = new ArrayList<>();
+        soloID++;
     }
 
     public Solo(String name){
@@ -26,6 +29,8 @@ public class Solo {
 
         this.albums = new ArrayList<>();
         this.tracks = new ArrayList<>();
+
+        soloID++;
     }
 
     public String getName() {
@@ -52,5 +57,9 @@ public class Solo {
                 ", albums=" + albums +
                 ", tracks=" + tracks +
                 '}';
+    }
+
+    public static int getSoloID() {
+        return soloID;
     }
 }
