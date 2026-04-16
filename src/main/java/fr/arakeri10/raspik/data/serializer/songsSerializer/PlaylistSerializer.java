@@ -14,10 +14,10 @@ public class PlaylistSerializer {
         this.gson = createGsonInstance();
     }
 
-    /* Création d'une instance Gson configurée (pretty print, nulls, etc.) */
+    /* Création d'une instance Gson configurée */
     private Gson createGsonInstance(){
         return new GsonBuilder()
-                .setPrettyPrinting()             /* Affichage JSON formaté */
+                .setPrettyPrinting()             /* Affichage JSON  */
                 .serializeNulls()                /* Sérialise aussi les valeurs null */
                 .disableHtmlEscaping()           /* Désactive l'échappement HTML */
                 .create();
