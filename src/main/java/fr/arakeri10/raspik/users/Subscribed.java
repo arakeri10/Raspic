@@ -13,21 +13,21 @@ public class Subscribed extends User {
     /* Historique des morceaux écoutés */
     private final ArrayList<Track> history;
 
-    /* Constructeur par défaut pour un abonné générique */
+    /* Constructeur par défaut */
     public Subscribed(){
         super("User", "User", "", "User", "User");
         playlists = new ArrayList<>();
         history = new ArrayList<>();
     }
 
-    /* Constructeur simplifié avec email et mot de passe */
+    /* Constructeur simplifié  */
     public Subscribed(String email, String password){
         super("User", "User", email, "User", password);
         playlists = new ArrayList<>();
         history = new ArrayList<>();
     }
 
-    /* Constructeur complet pour un abonné personnalisé */
+    /* Constructeur complet */
     public Subscribed(String firstName, String lastName, String email, String pseudo, String password) {
         super(firstName, lastName, email, pseudo, password);
         history = new ArrayList<>();
