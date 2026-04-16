@@ -11,17 +11,19 @@ import fr.arakeri10.raspik.data.serializer.userSerializer.SubscribedSerializer;
 
 public class Serializer {
 
-    private TrackSerializer trackSerializer;
-    private AlbumsSerializer albumsSerializer;
-    private PlaylistSerializer playlistSerializer;
-    private ReviewSerializer reviewSerializer;
+    /* Attributs de notre classe Serializer */
+    private TrackSerializer trackSerializer;                 /* Sérialisation des morceaux */
+    private AlbumsSerializer albumsSerializer;               /* Sérialisation des albums */
+    private PlaylistSerializer playlistSerializer;           /* Sérialisation des playlists */
+    private ReviewSerializer reviewSerializer;               /* Sérialisation des avis */
 
-    private GroupSerializer groupSerializer;
-    private SoloSerializer soloSerializer;
+    private GroupSerializer groupSerializer;                 /* Sérialisation des groupes */
+    private SoloSerializer soloSerializer;                   /* Sérialisation des artistes solo */
 
-    private AdministratorSerializer administratorSerializer;
-    private SubscribedSerializer subscribedSerializer;
+    private AdministratorSerializer administratorSerializer; /* Sérialisation des administrateurs */
+    private SubscribedSerializer subscribedSerializer;       /* Sérialisation des abonnés */
 
+    /* Constructeur : Pour créer un Serializer, on initialise tous les serializers */
     public Serializer(){
 
         this.trackSerializer = new TrackSerializer();
@@ -36,6 +38,7 @@ public class Serializer {
         this.subscribedSerializer = new SubscribedSerializer();
     }
 
+    /* Récupération des serializers */
     public TrackSerializer getTrackSerializer() {
         return trackSerializer;
     }
