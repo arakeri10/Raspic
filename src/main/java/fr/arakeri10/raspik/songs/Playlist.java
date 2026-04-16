@@ -11,12 +11,12 @@ public class Playlist {
     private String name;                          /* Nom de la playlist */
     private String description;                   /* Description de la playlist */
 
-    private ArrayList<Integer> author;            /* Liste des auteurs (ID utilisateurs) pouvant modifier la playlist */
-    private boolean collaborative;                /* Indique si la playlist est collaborative ou non */
+    private ArrayList<Integer> author;            /* Liste des auteurs pouvant modifier la playlist */
+    private boolean collaborative;                /* Indique si la playlist est collaborative */
 
     private ArrayList<String> tracks;             /* Liste des titres présents dans la playlist */
 
-    /* Constructeur : création d'une playlist non collaborative avec un auteur unique */
+    /* Constructeur : création d'une playlist non collaborative avec un auteur */
     public Playlist(String name, String description, int author) {
         this.name = name;
         this.description = description;
@@ -28,41 +28,41 @@ public class Playlist {
         playlistID++;
     }
 
-    /* Constructeur : création d'une playlist avec possibilité de la rendre collaborative */
+    /* Constructeur : création d'une playlist collaborative ou non */
     public Playlist(String name, String description, int author, boolean collaborative) {
         this.name = name;
         this.description = description;
         this.author = new ArrayList<>();
-        this.author.add(author);                  /* Ajout de l'auteur principal */
+        this.author.add(author);
         this.tracks = new ArrayList<>();
-        this.collaborative = collaborative;       /* Playlist collaborative ou non */
+        this.collaborative = collaborative;
         this.id = playlistID;
         playlistID++;
     }
 
-    /* Ajout d'un titre dans la playlist avec le contrôle d'auteur */
+    /* Ajout d'un titre (version avec contrôle d'auteur) */
     public void addTrack(String track, int authorID) {
-        if (!this.author.contains(authorID)) return;      /* Seuls les auteurs peuvent ajouter des titres */
+        if (!this.author.contains(authorID)) return;      /* Seuls les auteurs peuvent ajouter */
         if (!this.tracks.contains(track)) this.tracks.add(track);
     }
 
-    /* Ajout d'un titre sans contrôle, utilisé si la playlist est collaborative */
+    /* Ajout d'un titre sans contrôle (playlist collaborative) */
     public void addTrack(String track, String author) {
         if (!this.tracks.contains(track)) this.tracks.add(track);
     }
 
-    /* Suppression d'un titre avec le contrôle d'auteur */
+    /* Suppression d'un titre (avec contrôle d'auteur) */
     public void removeTrack(String track, int authorID) {
-        if (!this.author.contains(authorID)) return;      /* Seuls les auteurs peuvent supprimer des titres */
+        if (!this.author.contains(authorID)) return;
         this.tracks.remove(track);
     }
 
-    /* Suppression d'un titre sans contrôle (playlist collaborative) */
+    /* Suppression d'un titre sans contrôle */
     public void removeTrack(String track, String author) {
         this.tracks.remove(track);
     }
 
-    /* Récupération des valeurs des attributs de la playlist */
+    /* Récupération des valeurs des attributs */
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }
 
@@ -75,19 +75,19 @@ public class Playlist {
     public boolean isCollaborative() { return collaborative; }
     public void setCollaborative(boolean collaborative) { this.collaborative = collaborative; }
 
-    /* Ajout d'un auteur supplémentaire pour les playlists collaboratives*/
+    /* Ajout d'un auteur supplémentaire */
     public void addAuthor(int authorID) {
         if (!this.author.contains(authorID)) this.author.add(authorID);
     }
 
-    /* Suppression d'un auteur */
+    /* Suppression d'un auteur (sauf l'auteur principal) */
     public void removeAuthor(int authorID) {
         if (this.author.indexOf(authorID) > 0) {          /* On ne supprime pas l'auteur principal */
             this.author.remove(Integer.valueOf(authorID));
         }
     }
 
-    /* Suppression d'un auteur via une chaîne */
+    /* Suppression d'un auteur via une chaîne (rarement utilisé) */
     public void removeAuthor(String author) {
         this.author.remove(author);
     }
@@ -97,7 +97,7 @@ public class Playlist {
         return this.author.contains(userID);
     }
 
-    /* Récupération de l'identifiant unique de la playlist */
+    /* Récupération de l'identifiant unique */
     public int getId() { return id; }
 
     /* Synchronisation du compteur d'identifiants après le chargement des playlists depuis la liste des playlists */
