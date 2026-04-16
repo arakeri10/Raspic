@@ -14,7 +14,7 @@ public class GroupSerializer {
         this.gson = createGsonInstance();
     }
 
-    /* Création d'une instance Gson configurée (pretty print, nulls, etc.) */
+    /* Création d'une instance Gson configurée*/
     private Gson createGsonInstance(){
         return new GsonBuilder()
                 .setPrettyPrinting()             /* Affichage JSON formaté */
