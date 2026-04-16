@@ -1,10 +1,10 @@
 package fr.arakeri10.raspik.songs;
 
 /* Importation des classes nécessaires pour gérer les artistes */
-import fr.arakeri10.raspik.artist.Group;   /* Importation de la classe Group (groupe musical) */
+import fr.arakeri10.raspik.artist.Group;   /* Importation de la classe Group (groupe ) */
 import fr.arakeri10.raspik.artist.Solo;    /* Importation de la classe Solo (artiste solo) */
 
-import java.util.ArrayList;                /* Importation de la classe ArrayList pour stocker les titres */
+import java.util.ArrayList;                
 
 public class Albums {
 
