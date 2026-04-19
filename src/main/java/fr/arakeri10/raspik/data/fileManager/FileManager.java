@@ -11,7 +11,7 @@ public class FileManager {
 
     /**
      * Constructeur.
-     * Initialise le FileManager avec un JsonManager prêt à l'emploi.
+     * Initialise le FileManager avec un JsonManager.
      */
     public FileManager() {
         this.jsonManager = new JsonManager();
