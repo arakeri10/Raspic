@@ -2,16 +2,35 @@ package fr.arakeri10.raspik.artist;
 
 import java.util.ArrayList;
 
+/**
+ * Représente un groupe d'artistes.
+ * Un groupe possède un identifiant, un nom, une description
+ * et une liste de membres venant de la classe Solo.
+ */
 public class Group {
-    /* Attributs communs à chaque groupe */
-    private static int groupID = 0;                   /* Compteur du nombre d'identifiants crée */
-    private final int id;                             /* Identifiant du groupe */
 
-    private final ArrayList<Solo> members;            /* Liste des membres du groupe, chaque membre appartient à la classe Solo */
-    private final String name;                        /* Nom du groupe */
-    private final String description;                 /* Description du groupe */
+    /** Compteur utilisé pour générer les identifiants des groupes */
+    private static int groupID = 0;
 
-    /* Constrcuteur : Pour créer un groupe, il faut obligatoirement un nom et une description pour le groupe */
+    /** Identifiant unique du groupe */
+    private final int id;
+
+    /** Liste des membres du groupe (objets Solo) */
+    private final ArrayList<Solo> members;
+
+    /** Nom du groupe */
+    private final String name;
+
+    /** Description du groupe */
+    private final String description;
+
+    /**
+     * Crée un groupe avec un nom et une description.
+     * Un identifiant unique est attribué automatiquement.
+     *
+     * @param name Nom du groupe
+     * @param description Description du groupe
+     */
     public Group(String name, String description) {
         this.name = name;
         this.description = description;
@@ -20,30 +39,62 @@ public class Group {
         groupID++;
     }
 
-    /* Récupération des valeurs des attributs du groupe qui est en traind d'être créer*/
+    /**
+     * Retourne le nom du groupe.
+     *
+     * @return Nom du groupe
+     */
     public String getName() { return name; }
+
+    /**
+     * Retourne la description du groupe.
+     *
+     * @return Description du groupe
+     */
     public String getDescription() { return description; }
+
+    /**
+     * Retourne la liste des membres du groupe.
+     *
+     * @return Liste des artistes solo du groupe
+     */
     public ArrayList<Solo> getMembers() { return members; }
 
-    /* Ajout d'un membre dans le groupe, le membre ajouter doit obligatoirement venir de la classe Solo */
+    /**
+     * Ajoute un artiste solo dans le groupe.
+     *
+     * @param solo Membre à ajouter
+     */
     public void addMember(Solo solo) {
         members.add(solo);
     }
 
-    /* Récupération de l'identifiant du groupe */
+    /**
+     * Retourne l'identifiant du groupe.
+     *
+     * @return Identifiant du groupe
+     */
     public int getGroupID() { return id; }
 
-    /* Synchronisation du compteur d'identifiants après le chargement des groupes depuis la liste des groupes*/
+    /**
+     * Met à jour le compteur d'identifiants après chargement d'une liste de groupes.
+     * Permet d'éviter les doublons lors de la création de nouveaux groupes.
+     *
+     * @param loaded Liste des groupes déjà chargés
+     */
     public static void syncCounter(ArrayList<Group> loaded) {
         int max = -1;
-        for (Group g : loaded) {                 /* On cherche l'identifiant le plus grand étant dans notre liste de groupes chargés */
-            if (g.id > max) max = g.id;                  
+        for (Group g : loaded) {
+            if (g.id > max) max = g.id;
         }
-        groupID = max + 1;                       /* Le prochain groupe qui sera créer, donc chargé dans la liste aura comme identifiant unique 
-                                                    le plus grand existant dans la liste avant création du nouveau groupe + 1.*/                   
+        groupID = max + 1;
     }
 
-    /* Affichage de toutes les données du groupe */
+    /**
+     * Retourne une représentation textuelle du groupe.
+     *
+     * @return Informations du groupe
+     */
     @Override
     public String toString() {
         return "Group{" +
