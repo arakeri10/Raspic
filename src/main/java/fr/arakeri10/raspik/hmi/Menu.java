@@ -280,6 +280,23 @@ public class Menu {
         return String.format("%d:%02d", seconds / 60, seconds % 60);
     }
 
+    public static void clearScreen() {
+        // On évite l'appel système en mode non-interactif
+        System.out.println("\n");
+    }
+
+    public static void pause(int ms) {
+        try {
+            Thread.sleep(ms);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    public static void showMessage(String message) {
+        System.out.println(message);
+    }
+
     /**
      * Affiche un message d'erreur.
      *
