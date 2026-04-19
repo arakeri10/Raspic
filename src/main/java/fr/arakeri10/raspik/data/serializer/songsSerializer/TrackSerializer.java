@@ -4,31 +4,54 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import fr.arakeri10.raspik.songs.Track;
 
+/**
+ * Sérialise et désérialise les objets Track en JSON.
+ * Utilise une instance Gson configurée pour gérer l'affichage et les valeurs null.
+ */
 public class TrackSerializer {
 
-    /* Attributs de notre classe TrackSerializer */
-    private final Gson gson;                     /* Instance Gson utilisée pour sérialiser et désérialiser */
+    /** Instance Gson utilisée pour sérialiser et désérialiser */
+    private final Gson gson;
 
-    /* Constructeur : Pour créer un TrackSerializer, on initialise simplement l'instance Gson */
+    /**
+     * Constructeur.
+     * Initialise simplement l'instance Gson utilisée par le serializer.
+     */
     public TrackSerializer() {
         this.gson = createGsonInstance();
     }
 
-    /* Création d'une instance Gson configurée */
+    /**
+     * Crée et configure une instance Gson.
+     * Active l'affichage formaté, la sérialisation des valeurs null
+     * et désactive l'échappement HTML.
+     *
+     * @return Instance Gson configurée
+     */
     private Gson createGsonInstance(){
         return new GsonBuilder()
-                .setPrettyPrinting()             /* Affichage JSON */
-                .serializeNulls()                /* Sérialise aussi les valeurs null */
-                .disableHtmlEscaping()           /* Désactive l'échappement HTML */
+                .setPrettyPrinting()             // Affichage JSON
+                .serializeNulls()                // Sérialise aussi les valeurs null
+                .disableHtmlEscaping()           // Désactive l'échappement HTML
                 .create();
     }
 
-    /* Sérialisation d'un objet Track en JSON */
+    /**
+     * Sérialise un objet Track en JSON.
+     *
+     * @param subscribed Morceau à sérialiser
+     * @return Représentation JSON du morceau
+     */
     public String serialize(Track subscribed){
         return this.gson.toJson(subscribed);
     }
 
-    /* Désérialisation d'un JSON en objet Track */
+    /**
+     * Désérialise une chaîne JSON en objet Track.
+     *
+     * @param json Texte JSON représentant un morceau
+     * @return Objet Track obtenu depuis le JSON
+     */
     public Track deserialize(String json){
         return this.gson.fromJson(json, Track.class);
     }
