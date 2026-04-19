@@ -270,8 +270,8 @@ public class Menu {
 
     // ==================== Utilitaires ====================
 
-    /**
-     * Formate une durée en secondes au format mm:ss.
+   /**
+     * Formate une durée en secondes
      *
      * @param seconds durée en secondes
      * @return durée formatée
@@ -280,28 +280,33 @@ public class Menu {
         return String.format("%d:%02d", seconds / 60, seconds % 60);
     }
 
+    /**
+     * Efface l'affichage de la console.
+     * Utilise un saut de ligne pour simuler un nettoyage
+     */
     public static void clearScreen() {
-        // On évite l'appel système en mode non-interactif
         System.out.println("\n");
     }
 
+    /**
+     * Met le programme en pause pendant un certain temps.
+     * Utilise Thread.sleep().
+     *
+     * @param ms durée de la pause
+     */
     public static void pause(int ms) {
         try {
             Thread.sleep(ms);
         } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
+            Thread.currentThread().interrupt();   // rétablit l'état d'interruption
         }
     }
+
 
     public static void showMessage(String message) {
         System.out.println(message);
     }
 
-    /**
-     * Affiche un message d'erreur.
-     *
-     * @param message texte à afficher
-     */
     public static void showError(String message) {
         System.out.println("[ERROR] " + message);
     }
@@ -313,5 +318,14 @@ public class Menu {
      */
     public static void showSuccess(String message) {
         System.out.println("[OK] " + message);
+    }
+
+    /**
+     * Attend que l'utilisateur appuie sur Entrée pour continuer.
+     * Utilisé pour marquer une pause entre deux écrans dans l'interface console.
+     */
+    public static void pressEnterToContinue() {
+        System.out.print("\nPress Enter to continue...");
+        scanner.nextLine();
     }
 }
