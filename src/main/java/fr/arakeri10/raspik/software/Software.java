@@ -18,23 +18,54 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+/**
+ * Classe principale du programme.
+ * Gère les données (utilisateurs, albums, tracks, playlists, artistes, reviews),
+ * le chargement/sauvegarde des fichiers et la navigation via MenuManager.
+ */
 public class Software {
 
+    /** Liste des utilisateurs (administrateurs + abonnés) */
     private ArrayList<User> users;
+
+    /** Liste des albums */
     private ArrayList<Albums> albums;
+
+    /** Liste des morceaux */
     private ArrayList<Track> tracks;
+
+    /** Liste des playlists */
     private ArrayList<Playlist> playlists;
+
+    /** Liste des groupes */
     private ArrayList<Group> groups;
+
+    /** Liste des artistes solo */
     private ArrayList<Solo> solos;
+
+    /** Liste des avis */
     private ArrayList<Review> reviews;
 
+    /** Gestionnaire des menus */
     private MenuManager menuManager = new MenuManager();
+
+    /** Gestionnaire des fichiers JSON */
     private FileManager fileManager = new FileManager();
+
+    /** Sérialise/désérialise toutes les entités */
     private Serializer serializer = new Serializer();
 
+    /** Répertoire racine des données */
     private File directory = new File("Data");
+
+    /** Mapping logique → dossier */
     private HashMap<String, String> files = new HashMap<>();
 
+    /**
+     * Constructeur.
+     * Initialise les listes, crée les dossiers, charge les fichiers
+     * et ajoute des données par défaut si nécessaire.
+     */
     public Software() {
         this.users = new ArrayList<>();
         this.albums = new ArrayList<>();
@@ -88,6 +119,11 @@ public class Software {
         }
     }
 
+    /**
+     * Lance le programme.
+     * Boucle principale qui affiche les menus et réagit aux choix de l'utilisateur.
+     * Sauvegarde les données avant de quitter.
+     */
     public void run() {
         Menu.clearScreen();
         while (menuManager.getChoice() != Choice.EXIT) {
@@ -113,7 +149,7 @@ public class Software {
                 }
                 case CATALOGUE_MENU -> menuManager.catalogueMenu(this);
                 case COLLABORATIVE_PLAYLIST_MENU -> menuManager.collaborativePlaylistMenu(this);
-                case EXIT -> { /* sort de la boucle */ }
+                case EXIT -> {}
                 default -> menuManager.setChoice(Choice.MAIN_MENU);
             }
         }
@@ -123,48 +159,56 @@ public class Software {
 
     // ==================== Recherche ====================
 
+    /** Recherche un track par ID. */
     public Track getTrack(int trackNumber) {
         for (Track track : tracks)
             if (track.getTrackID() == trackNumber) return track;
         return null;
     }
 
+    /** Recherche un track par nom. */
     public Track getTrack(String trackName) {
         for (Track track : tracks)
             if (track.getName().equalsIgnoreCase(trackName)) return track;
         return null;
     }
 
+    /** Recherche un album par ID. */
     public Albums getAlbum(int albumNumber) {
         for (Albums album : albums)
             if (album.getAlbumID() == albumNumber) return album;
         return null;
     }
 
+    /** Recherche un album par nom. */
     public Albums getAlbum(String albumName) {
         for (Albums album : albums)
             if (album.getName().equalsIgnoreCase(albumName)) return album;
         return null;
     }
 
+    /** Recherche un groupe par ID. */
     public Group getGroup(int groupNumber) {
         for (Group group : groups)
             if (group.getGroupID() == groupNumber) return group;
         return null;
     }
 
+    /** Recherche un groupe par nom. */
     public Group getGroup(String groupName) {
         for (Group group : groups)
             if (group.getName().equalsIgnoreCase(groupName)) return group;
         return null;
     }
 
+    /** Recherche un artiste solo par ID. */
     public Solo getSolo(int soloID) {
         for (Solo solo : solos)
             if (solo.getSoloID() == soloID) return solo;
         return null;
     }
 
+    /** Recherche un artiste solo par nom. */
     public Solo getSolo(String soloName) {
         for (Solo solo : solos)
             if (solo.getName().equalsIgnoreCase(soloName)) return solo;
@@ -187,6 +231,10 @@ public class Software {
 
     // ==================== Init, Load, Save ====================
 
+    /**
+     * Initialise la structure des dossiers utilisés pour stocker les données.
+     * Crée les dossiers manquants.
+     */
     private void initFile() {
         files.put("Subscribed", "user/Subscribed/");
         files.put("Administrator", "user/Administrator/");
@@ -203,8 +251,13 @@ public class Software {
         });
     }
 
+    /**
+     * Charge toutes les données depuis les fichiers JSON.
+     * Recharge les artistes, groupes, tracks, albums, playlists, reviews et utilisateurs.
+     * Synchronise ensuite les compteurs d'ID.
+     */
     private void loadFile() {
-        // Charger les artistes solo
+        // Chargement des artistes solo
         File soloDir = new File(directory, files.get("Solo"));
         File[] soloFiles = soloDir.listFiles((d, name) -> name.endsWith(".json"));
         if (soloFiles != null) {
@@ -217,7 +270,7 @@ public class Software {
             }
         }
 
-        // Charger les groupes
+        // Chargement des groupes
         File groupDir = new File(directory, files.get("Group"));
         File[] groupFiles = groupDir.listFiles((d, name) -> name.endsWith(".json"));
         if (groupFiles != null) {
@@ -230,7 +283,7 @@ public class Software {
             }
         }
 
-        // Charger les tracks
+        // Chargement des tracks
         File tracksDir = new File(directory, files.get("Tracks"));
         File[] trackFiles = tracksDir.listFiles((d, name) -> name.endsWith(".json"));
         if (trackFiles != null) {
@@ -243,7 +296,7 @@ public class Software {
             }
         }
 
-        // Charger les albums
+        // Chargement des albums
         File albumsDir = new File(directory, files.get("Albums"));
         File[] albumFiles = albumsDir.listFiles((d, name) -> name.endsWith(".json"));
         if (albumFiles != null) {
@@ -256,7 +309,7 @@ public class Software {
             }
         }
 
-        // Charger les playlists
+        // Chargement des playlists
         File playlistDir = new File(directory, files.get("Playlist"));
         File[] playlistFiles = playlistDir.listFiles((d, name) -> name.endsWith(".json"));
         if (playlistFiles != null) {
@@ -269,7 +322,7 @@ public class Software {
             }
         }
 
-        // Charger les reviews
+        // Chargement des reviews
         File reviewDir = new File(directory, files.get("Reviews"));
         File[] reviewFiles = reviewDir.listFiles((d, name) -> name.endsWith(".json"));
         if (reviewFiles != null) {
@@ -282,7 +335,7 @@ public class Software {
             }
         }
 
-        // Charger les administrateurs
+        // Chargement des administrateurs
         File adminDir = new File(directory, files.get("Administrator"));
         File[] adminFiles = adminDir.listFiles((d, name) -> name.endsWith(".json"));
         if (adminFiles != null) {
@@ -295,7 +348,7 @@ public class Software {
             }
         }
 
-        // Charger les abonnés
+        // Chargement des abonnés
         File subDir = new File(directory, files.get("Subscribed"));
         File[] subFiles = subDir.listFiles((d, name) -> name.endsWith(".json"));
         if (subFiles != null) {
@@ -308,7 +361,7 @@ public class Software {
             }
         }
 
-        // Synchroniser les compteurs d'ID statiques au max chargé
+        // Synchronisation des compteurs d'ID
         Track.syncCounter(tracks);
         Albums.syncCounter(albums);
         Playlist.syncCounter(playlists);
@@ -321,6 +374,9 @@ public class Software {
             System.out.println("[LOAD] Data loaded from disk (" + users.size() + " users, " + tracks.size() + " tracks, " + albums.size() + " albums).");
     }
 
+    /**
+     * Sauvegarde toutes les données dans leurs fichiers JSON respectifs.
+     */
     private void saveFile() {
         users.forEach(user -> {
             if (user instanceof Subscribed sub) {
