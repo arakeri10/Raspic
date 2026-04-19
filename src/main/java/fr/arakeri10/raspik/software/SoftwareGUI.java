@@ -666,17 +666,117 @@ public class SoftwareGUI extends Application {
         files.forEach((k, v) -> { File d = new File(directory, v); if (!d.exists()) d.mkdirs(); });
     }
 
+    /**
+     * Charge toutes les données depuis les fichiers JSON.
+     * Recharge les artistes, groupes, tracks, albums, playlists, reviews et utilisateurs.
+     * Synchronise ensuite les compteurs d'ID.
+     */
     private void loadFile() {
-        loadDir(files.get("Solo"), json -> { Solo s = serializer.getSoloSerializer().deserialize(json); if (s != null) solos.add(s); });
-        loadDir(files.get("Group"), json -> { Group g = serializer.getGroupSerializer().deserialize(json); if (g != null) groups.add(g); });
-        loadDir(files.get("Tracks"), json -> { Track t = serializer.getTrackSerializer().deserialize(json); if (t != null) tracks.add(t); });
-        loadDir(files.get("Albums"), json -> { Albums a = serializer.getAlbumsSerializer().deserialize(json); if (a != null) albums.add(a); });
-        loadDir(files.get("Playlist"), json -> { Playlist p = serializer.getPlaylistSerializer().deserialize(json); if (p != null) playlists.add(p); });
-        loadDir(files.get("Reviews"), json -> { Review r = serializer.getReviewSerializer().deserialize(json); if (r != null) reviews.add(r); });
-        loadDir(files.get("Administrator"), json -> { Administrator a = serializer.getAdministratorSerializer().deserialize(json); if (a != null) users.add(a); });
-        loadDir(files.get("Subscribed"), json -> { Subscribed s = serializer.getSubscribedSerializer().deserialize(json); if (s != null) users.add(s); });
+        // Chargement des artistes solo
+        File soloDir = new File(directory, files.get("Solo"));
+        File[] soloFiles = soloDir.listFiles((d, name) -> name.endsWith(".json"));
+        if (soloFiles != null) {
+            for (File f : soloFiles) {
+                String json = fileManager.getJsonManager().loadContent(f);
+                if (!json.isBlank()) {
+                    Solo solo = serializer.getSoloSerializer().deserialize(json);
+                    if (solo != null) solos.add(solo);
+                }
+            }
+        }
 
-        // Synchroniser les compteurs d'ID statiques
+        // Chargement des groupes
+        File groupDir = new File(directory, files.get("Group"));
+        File[] groupFiles = groupDir.listFiles((d, name) -> name.endsWith(".json"));
+        if (groupFiles != null) {
+            for (File f : groupFiles) {
+                String json = fileManager.getJsonManager().loadContent(f);
+                if (!json.isBlank()) {
+                    Group group = serializer.getGroupSerializer().deserialize(json);
+                    if (group != null) groups.add(group);
+                }
+            }
+        }
+
+        // Chargement des tracks
+        File tracksDir = new File(directory, files.get("Tracks"));
+        File[] trackFiles = tracksDir.listFiles((d, name) -> name.endsWith(".json"));
+        if (trackFiles != null) {
+            for (File f : trackFiles) {
+                String json = fileManager.getJsonManager().loadContent(f);
+                if (!json.isBlank()) {
+                    Track track = serializer.getTrackSerializer().deserialize(json);
+                    if (track != null) tracks.add(track);
+                }
+            }
+        }
+
+        // Chargement des albums
+        File albumsDir = new File(directory, files.get("Albums"));
+        File[] albumFiles = albumsDir.listFiles((d, name) -> name.endsWith(".json"));
+        if (albumFiles != null) {
+            for (File f : albumFiles) {
+                String json = fileManager.getJsonManager().loadContent(f);
+                if (!json.isBlank()) {
+                    Albums album = serializer.getAlbumsSerializer().deserialize(json);
+                    if (album != null) albums.add(album);
+                }
+            }
+        }
+
+        // Chargement des playlists
+        File playlistDir = new File(directory, files.get("Playlist"));
+        File[] playlistFiles = playlistDir.listFiles((d, name) -> name.endsWith(".json"));
+        if (playlistFiles != null) {
+            for (File f : playlistFiles) {
+                String json = fileManager.getJsonManager().loadContent(f);
+                if (!json.isBlank()) {
+                    Playlist playlist = serializer.getPlaylistSerializer().deserialize(json);
+                    if (playlist != null) playlists.add(playlist);
+                }
+            }
+        }
+
+        // Chargement des reviews
+        File reviewDir = new File(directory, files.get("Reviews"));
+        File[] reviewFiles = reviewDir.listFiles((d, name) -> name.endsWith(".json"));
+        if (reviewFiles != null) {
+            for (File f : reviewFiles) {
+                String json = fileManager.getJsonManager().loadContent(f);
+                if (!json.isBlank()) {
+                    Review review = serializer.getReviewSerializer().deserialize(json);
+                    if (review != null) reviews.add(review);
+                }
+            }
+        }
+
+        // Chargement des administrateurs
+        File adminDir = new File(directory, files.get("Administrator"));
+        File[] adminFiles = adminDir.listFiles((d, name) -> name.endsWith(".json"));
+        if (adminFiles != null) {
+            for (File f : adminFiles) {
+                String json = fileManager.getJsonManager().loadContent(f);
+                if (!json.isBlank()) {
+                    Administrator admin = serializer.getAdministratorSerializer().deserialize(json);
+                    if (admin != null) users.add(admin);
+                }
+            }
+        }
+
+        // Chargement des abonnés
+        File subDir = new File(directory, files.get("Subscribed"));
+        File[] subFiles = subDir.listFiles((d, name) -> name.endsWith(".json"));
+        if (subFiles != null) {
+            for (File f : subFiles) {
+                String json = fileManager.getJsonManager().loadContent(f);
+                if (!json.isBlank()) {
+                    Subscribed sub = serializer.getSubscribedSerializer().deserialize(json);
+                    if (sub != null) users.add(sub);
+                }
+            }
+        }
+
+        // Synchronisation des compteurs d'ID
         Track.syncCounter(tracks);
         Albums.syncCounter(albums);
         Playlist.syncCounter(playlists);
@@ -684,26 +784,46 @@ public class SoftwareGUI extends Application {
         Solo.syncCounter(solos);
         Group.syncCounter(groups);
         User.syncCounter(users);
+
+        if (!users.isEmpty() || !tracks.isEmpty())
+            System.out.println("[LOAD] Data loaded from disk (" + users.size() + " users, " + tracks.size() + " tracks, " + albums.size() + " albums).");
     }
 
-    private void loadDir(String subPath, java.util.function.Consumer<String> loader) {
-        File dir = new File(directory, subPath);
-        File[] fs = dir.listFiles((d, n) -> n.endsWith(".json"));
-        if (fs != null) for (File f : fs) { String json = fileManager.getJsonManager().loadContent(f); if (!json.isBlank()) loader.accept(json); }
-    }
-
+    /**
+     * Sauvegarde toutes les données dans leurs fichiers JSON respectifs.
+     */
     private void saveFile() {
-        users.forEach(u -> { if (u instanceof Subscribed s) fileManager.getJsonManager().save(new File(directory, files.get("Subscribed") + s.getPseudo() + ".json"), serializer.getSubscribedSerializer().serialize(s));
-            else if (u instanceof Administrator a) fileManager.getJsonManager().save(new File(directory, files.get("Administrator") + a.getPseudo() + ".json"), serializer.getAdministratorSerializer().serialize(a)); });
-        playlists.forEach(p -> fileManager.getJsonManager().save(new File(directory, files.get("Playlist") + p.getName() + ".json"), serializer.getPlaylistSerializer().serialize(p)));
-        groups.forEach(g -> fileManager.getJsonManager().save(new File(directory, files.get("Group") + g.getName() + ".json"), serializer.getGroupSerializer().serialize(g)));
-        solos.forEach(s -> fileManager.getJsonManager().save(new File(directory, files.get("Solo") + s.getName() + ".json"), serializer.getSoloSerializer().serialize(s)));
-        albums.forEach(a -> fileManager.getJsonManager().save(new File(directory, files.get("Albums") + a.getName() + ".json"), serializer.getAlbumsSerializer().serialize(a)));
-        tracks.forEach(t -> fileManager.getJsonManager().save(new File(directory, files.get("Tracks") + t.getName() + ".json"), serializer.getTrackSerializer().serialize(t)));
-        reviews.forEach(r -> fileManager.getJsonManager().save(new File(directory, files.get("Reviews") + r.getId() + ".json"), serializer.getReviewSerializer().serialize(r)));
+        users.forEach(user -> {
+            if (user instanceof Subscribed sub) {
+                fileManager.getJsonManager().save(
+                        new File(directory, files.get("Subscribed") + sub.getPseudo() + ".json"),
+                        serializer.getSubscribedSerializer().serialize(sub));
+            } else if (user instanceof Administrator admin) {
+                fileManager.getJsonManager().save(
+                        new File(directory, files.get("Administrator") + admin.getPseudo() + ".json"),
+                        serializer.getAdministratorSerializer().serialize(admin));
+            }
+        });
+        playlists.forEach(p -> fileManager.getJsonManager().save(
+                new File(directory, files.get("Playlist") + p.getName() + ".json"),
+                serializer.getPlaylistSerializer().serialize(p)));
+        groups.forEach(g -> fileManager.getJsonManager().save(
+                new File(directory, files.get("Group") + g.getName() + ".json"),
+                serializer.getGroupSerializer().serialize(g)));
+        solos.forEach(s -> fileManager.getJsonManager().save(
+                new File(directory, files.get("Solo") + s.getName() + ".json"),
+                serializer.getSoloSerializer().serialize(s)));
+        albums.forEach(a -> fileManager.getJsonManager().save(
+                new File(directory, files.get("Albums") + a.getName() + ".json"),
+                serializer.getAlbumsSerializer().serialize(a)));
+        tracks.forEach(t -> fileManager.getJsonManager().save(
+                new File(directory, files.get("Tracks") + t.getName() + ".json"),
+                serializer.getTrackSerializer().serialize(t)));
+        reviews.forEach(r -> fileManager.getJsonManager().save(
+                new File(directory, files.get("Reviews") + r.getId() + ".json"),
+                serializer.getReviewSerializer().serialize(r)));
     }
 
-    // ==================== UI Helpers ====================
     private void clear() { contentArea.getChildren().clear(); }
     private void header(String user) {
         HBox h = new HBox(); h.setPadding(new Insets(15, 25, 15, 25)); h.setAlignment(Pos.CENTER_LEFT);

@@ -236,19 +236,11 @@ public class Software {
      * Crée les dossiers manquants.
      */
     private void initFile() {
-        files.put("Subscribed", "user/Subscribed/");
-        files.put("Administrator", "user/Administrator/");
-        files.put("Tracks", "song/Tracks/");
-        files.put("Albums", "song/Albums/");
-        files.put("Playlist", "song/Playlist/");
-        files.put("Solo", "artist/Solo/");
-        files.put("Group", "artist/Group/");
-        files.put("Reviews", "song/Reviews/");
-
-        files.forEach((key, value) -> {
-            File dir = new File(this.directory, value);
-            if (!dir.exists()) dir.mkdirs();
-        });
+        files.put("Subscribed", "user/Subscribed/"); files.put("Administrator", "user/Administrator/");
+        files.put("Tracks", "song/Tracks/"); files.put("Albums", "song/Albums/");
+        files.put("Playlist", "song/Playlist/"); files.put("Solo", "artist/Solo/");
+        files.put("Group", "artist/Group/"); files.put("Reviews", "song/Reviews/");
+        files.forEach((k, v) -> { File d = new File(directory, v); if (!d.exists()) d.mkdirs(); });
     }
 
     /**
