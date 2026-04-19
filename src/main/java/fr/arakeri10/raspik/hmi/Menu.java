@@ -11,22 +11,20 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 /**
- * Gère l'affichage de tous les menus du programme en mode console.
- * Contient aussi des méthodes utilitaires pour lire les entrées utilisateur
- * et afficher les détails des éléments (tracks, albums, artistes, etc.).
+ * Classe regroupant tous les menus, affichages et utilitaires
+ * utilisés dans l'interface console de Raspik.
+ * Fournit également des méthodes de lecture et de formatage.
  */
 public class Menu {
 
     /** Scanner utilisé pour lire les entrées utilisateur */
     private static final Scanner scanner = new Scanner(System.in);
 
-    // ==================== Lecture des valeurs ====================
-
     /**
      * Lit une valeur entière entrée par l'utilisateur.
      * Retourne -1 si la valeur n'est pas un entier valide.
      *
-     * @return entier saisi ou -1 si erreur
+     * @return entier saisi ou -1 si invalide
      */
     public static int getIntValue() {
         try {
@@ -49,7 +47,7 @@ public class Menu {
     // ==================== Menus Principaux ====================
 
     /**
-     * Affiche le menu principal.
+     * Affiche le menu principal (version sans nom).
      */
     public static void showMainMenu() {
         System.out.println("\n========== Welcome to Raspik! ==========\n");
@@ -61,7 +59,7 @@ public class Menu {
     }
 
     /**
-     * Affiche le menu principal avec le nom de l'utilisateur connecté.
+     * Affiche le menu principal avec le nom de l'utilisateur.
      *
      * @param name nom de l'utilisateur
      */
@@ -129,10 +127,62 @@ public class Menu {
         System.out.print("Enter your choice: ");
     }
 
+    /**
+     * Affiche le menu de gestion des artistes solo.
+     */
+    public static void showManageArtistsMenu() {
+        System.out.println("\n--- Manage Solo Artists ---");
+        System.out.println("1. List all artists");
+        System.out.println("2. Add a new artist");
+        System.out.println("3. View artist details");
+        System.out.println("4. Back");
+        System.out.print("Enter your choice: ");
+    }
+
+    /**
+     * Affiche le menu de gestion des groupes.
+     */
+    public static void showManageGroupsMenu() {
+        System.out.println("\n--- Manage Groups ---");
+        System.out.println("1. List all groups");
+        System.out.println("2. Add a new group");
+        System.out.println("3. Add member to group");
+        System.out.println("4. View group details");
+        System.out.println("5. Back");
+        System.out.print("Enter your choice: ");
+    }
+
+    /**
+     * Affiche le menu de gestion des albums.
+     */
+    public static void showManageAlbumsMenu() {
+        System.out.println("\n--- Manage Albums ---");
+        System.out.println("1. List all albums");
+        System.out.println("2. Add a new album (solo artist)");
+        System.out.println("3. Add a new album (group)");
+        System.out.println("4. Add track to album");
+        System.out.println("5. View album details");
+        System.out.println("6. Back");
+        System.out.print("Enter your choice: ");
+    }
+
+    /**
+     * Affiche le menu de gestion des morceaux.
+     */
+    public static void showManageTracksMenu() {
+        System.out.println("\n--- Manage Tracks ---");
+        System.out.println("1. List all tracks");
+        System.out.println("2. Add a new track");
+        System.out.println("3. Remove a track");
+        System.out.println("4. View track details");
+        System.out.println("5. Back");
+        System.out.print("Enter your choice: ");
+    }
+
     // ==================== Catalogue ====================
 
     /**
-     * Affiche le menu du catalogue musical.
+     * Affiche le menu catalogue.
      */
     public static void showCatalogueMenu() {
         System.out.println("\n--- Catalogue ---");
@@ -148,9 +198,9 @@ public class Menu {
     // ==================== Affichage Détails ====================
 
     /**
-     * Affiche les détails d'une chanson.
+     * Affiche les détails d'un morceau.
      *
-     * @param track chanson à afficher
+     * @param track morceau à afficher
      */
     public static void showTrackDetails(Track track) {
         System.out.println("\n  === Track Details ===");
@@ -158,6 +208,16 @@ public class Menu {
         System.out.println("  Artist   : " + track.getArtist());
         System.out.println("  Duration : " + formatDuration(track.getDuration()));
         System.out.println("  ID       : " + track.getTrackID());
+    }
+
+    /**
+     * Affiche les actions possibles sur un morceau.
+     */
+    public static void showTrackActions() {
+        System.out.println("\n  1. Play this track");
+        System.out.println("  2. View artist info");
+        System.out.println("  3. Back");
+        System.out.print("  Choice: ");
     }
 
     /**
@@ -176,6 +236,16 @@ public class Menu {
         for (int i = 0; i < album.getTracks().size(); i++) {
             System.out.println("    " + (i + 1) + ". " + album.getTracks().get(i));
         }
+    }
+
+    /**
+     * Affiche les actions possibles sur un album.
+     */
+    public static void showAlbumActions() {
+        System.out.println("\n  1. Select a track from this album");
+        System.out.println("  2. View artist/group info");
+        System.out.println("  3. Back");
+        System.out.print("  Choice: ");
     }
 
     /**
@@ -198,6 +268,16 @@ public class Menu {
     }
 
     /**
+     * Affiche les actions possibles sur un artiste solo.
+     */
+    public static void showSoloActions() {
+        System.out.println("\n  1. Select an album");
+        System.out.println("  2. Select a track");
+        System.out.println("  3. Back");
+        System.out.print("  Choice: ");
+    }
+
+    /**
      * Affiche les détails d'un groupe.
      *
      * @param group groupe à afficher
@@ -212,10 +292,57 @@ public class Menu {
         }
     }
 
-    // ==================== Reviews ====================
+    /**
+     * Affiche les actions possibles sur un groupe.
+     */
+    public static void showGroupActions() {
+        System.out.println("\n  1. View a member's details");
+        System.out.println("  2. Back");
+        System.out.print("  Choice: ");
+    }
 
     /**
-     * Affiche le menu pour noter et commenter une chanson.
+     * Affiche les statistiques globales du logiciel.
+     */
+    public static void showStatistics(int nbUsers, int nbTracks, int nbAlbums, int nbSolos, int nbGroups, int nbPlaylists, int nbReviews) {
+        System.out.println("\n  === Statistics ===");
+        System.out.println("  Users      : " + nbUsers);
+        System.out.println("  Tracks     : " + nbTracks);
+        System.out.println("  Albums     : " + nbAlbums);
+        System.out.println("  Artists    : " + nbSolos);
+        System.out.println("  Groups     : " + nbGroups);
+        System.out.println("  Playlists  : " + nbPlaylists);
+        System.out.println("  Reviews    : " + nbReviews);
+    }
+
+    // ==================== Écoute simulée (CLI) ====================
+
+    /**
+     * Simule la lecture d'un morceau dans la console.
+     * Affiche une barre de progression sur quelques secondes.
+     *
+     * @param track morceau à simuler
+     */
+    public static void simulatePlay(Track track) {
+        int totalSec = Math.min(track.getDuration(), 5);
+        System.out.println("\n  ♪ Now playing: " + track.getName() + " by " + track.getArtist());
+        System.out.print("  [");
+        for (int i = 0; i < 20; i++) {
+            System.out.print("=");
+            System.out.flush();
+            try {
+                Thread.sleep((totalSec * 1000L) / 20);
+            } catch (InterruptedException e) {
+                break;
+            }
+        }
+        System.out.println("] Done!");
+    }
+
+    // ==================== Menus Notation & Avis ====================
+
+    /**
+     * Affiche le menu de saisie d'un avis.
      */
     public static void showReviewMenu() {
         System.out.println("\n=== Rate & Review a Track ===");
@@ -223,9 +350,23 @@ public class Menu {
     }
 
     /**
-     * Affiche les avis d'une chanson.
+     * Invite l'utilisateur à saisir une note.
+     */
+    public static void showRatingPrompt() {
+        System.out.print("Enter your rating (1-5 stars): ");
+    }
+
+    /**
+     * Invite l'utilisateur à saisir un commentaire.
+     */
+    public static void showCommentPrompt() {
+        System.out.print("Enter your comment (or press Enter to skip): ");
+    }
+
+    /**
+     * Affiche tous les avis associés à un morceau.
      *
-     * @param track   chanson concernée
+     * @param track morceau concerné
      * @param reviews liste des avis
      */
     public static void showReviewsForTrack(Track track, ArrayList<Review> reviews) {
@@ -246,7 +387,30 @@ public class Menu {
         }
     }
 
-    // ==================== Playlists ====================
+    /**
+     * Affiche le menu de consultation des avis.
+     */
+    public static void showViewReviewMenu() {
+        System.out.println("\n=== View Reviews ===");
+        System.out.print("Enter the track name (or 'back' to return): ");
+    }
+
+    // ==================== Menus Playlist ====================
+
+    /**
+     * Affiche le menu des playlists collaboratives.
+     */
+    public static void showCollaborativePlaylistMenu() {
+        System.out.println("\n=== Collaborative Playlists ===");
+        System.out.println("1. Create a collaborative playlist");
+        System.out.println("2. Join a collaborative playlist");
+        System.out.println("3. Add a track to collaborative playlist");
+        System.out.println("4. Remove a track from collaborative playlist");
+        System.out.println("5. View collaborative playlists");
+        System.out.println("6. Leave a collaborative playlist");
+        System.out.println("7. Return");
+        System.out.print("Enter your choice: ");
+    }
 
     /**
      * Affiche les détails d'une playlist.
@@ -268,9 +432,41 @@ public class Menu {
         }
     }
 
+    /**
+     * Affiche la liste des playlists collaboratives disponibles.
+     *
+     * @param playlists liste des playlists
+     */
+    public static void showCollaborativePlaylistList(ArrayList<Playlist> playlists) {
+        System.out.println("\n=== Available Collaborative Playlists ===");
+        if (playlists.isEmpty()) {
+            System.out.println("No collaborative playlists available.");
+        } else {
+            for (int i = 0; i < playlists.size(); i++) {
+                Playlist p = playlists.get(i);
+                System.out.println((i + 1) + ". " + p.getName() +
+                        " (" + p.getTracks().size() + " tracks, " +
+                        p.getAuthor().size() + " contributors)");
+            }
+        }
+    }
+
+    /**
+     * Affiche le menu de gestion des playlists personnelles.
+     */
+    public static void showPlaylistManagementMenu() {
+        System.out.println("\n=== Manage Your Playlists ===");
+        System.out.println("1. View your playlists");
+        System.out.println("2. Add a track to a playlist");
+        System.out.println("3. Remove a track from a playlist");
+        System.out.println("4. Delete a playlist");
+        System.out.println("5. Return");
+        System.out.print("Enter your choice: ");
+    }
+
     // ==================== Utilitaires ====================
 
-   /**
+    /**
      * Formate une durée en secondes
      *
      * @param seconds durée en secondes
@@ -282,7 +478,8 @@ public class Menu {
 
     /**
      * Efface l'affichage de la console.
-     * Utilise un saut de ligne pour simuler un nettoyage
+     * Utilise un saut de ligne pour simuler un nettoyale
+     * avec tous les environnements (IDE, terminal, etc.).
      */
     public static void clearScreen() {
         System.out.println("\n");
@@ -290,9 +487,9 @@ public class Menu {
 
     /**
      * Met le programme en pause pendant un certain temps.
-     * Utilise Thread.sleep().
+     * Utilise Thread.sleep() et gère proprement l'interruption du thread.
      *
-     * @param ms durée de la pause
+     * @param ms durée de la pause en millisecondes
      */
     public static void pause(int ms) {
         try {
@@ -320,10 +517,6 @@ public class Menu {
         System.out.println("[OK] " + message);
     }
 
-    /**
-     * Attend que l'utilisateur appuie sur Entrée pour continuer.
-     * Utilisé pour marquer une pause entre deux écrans dans l'interface console.
-     */
     public static void pressEnterToContinue() {
         System.out.print("\nPress Enter to continue...");
         scanner.nextLine();
