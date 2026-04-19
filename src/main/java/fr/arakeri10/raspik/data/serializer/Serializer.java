@@ -9,21 +9,41 @@ import fr.arakeri10.raspik.data.serializer.songsSerializer.TrackSerializer;
 import fr.arakeri10.raspik.data.serializer.userSerializer.AdministratorSerializer;
 import fr.arakeri10.raspik.data.serializer.userSerializer.SubscribedSerializer;
 
+/**
+ * Regroupe tous les serializers du programme.
+ * Permet d'accéder facilement aux serializers des artistes, morceaux,
+ * albums, playlists, avis et utilisateurs.
+ */
 public class Serializer {
 
-    /* Attributs de notre classe Serializer */
-    private TrackSerializer trackSerializer;                 /* Sérialisation des morceaux */
-    private AlbumsSerializer albumsSerializer;               /* Sérialisation des albums */
-    private PlaylistSerializer playlistSerializer;           /* Sérialisation des playlists */
-    private ReviewSerializer reviewSerializer;               /* Sérialisation des avis */
+    /** Sérialisation des morceaux */
+    private TrackSerializer trackSerializer;
 
-    private GroupSerializer groupSerializer;                 /* Sérialisation des groupes */
-    private SoloSerializer soloSerializer;                   /* Sérialisation des artistes solo */
+    /** Sérialisation des albums */
+    private AlbumsSerializer albumsSerializer;
 
-    private AdministratorSerializer administratorSerializer; /* Sérialisation des administrateurs */
-    private SubscribedSerializer subscribedSerializer;       /* Sérialisation des abonnés */
+    /** Sérialisation des playlists */
+    private PlaylistSerializer playlistSerializer;
 
-    /* Constructeur : Pour créer un Serializer, on initialise tous les serializers */
+    /** Sérialisation des avis */
+    private ReviewSerializer reviewSerializer;
+
+    /** Sérialisation des groupes */
+    private GroupSerializer groupSerializer;
+
+    /** Sérialisation des artistes solo */
+    private SoloSerializer soloSerializer;
+
+    /** Sérialisation des administrateurs */
+    private AdministratorSerializer administratorSerializer;
+
+    /** Sérialisation des abonnés */
+    private SubscribedSerializer subscribedSerializer;
+
+    /**
+     * Constructeur.
+     * Initialise tous les serializers utilisés dans le programme.
+     */
     public Serializer(){
 
         this.trackSerializer = new TrackSerializer();
@@ -38,35 +58,42 @@ public class Serializer {
         this.subscribedSerializer = new SubscribedSerializer();
     }
 
-    /* Récupération des serializers */
+    /** @return Serializer des morceaux */
     public TrackSerializer getTrackSerializer() {
         return trackSerializer;
     }
 
+    /** @return Serializer des albums */
     public AlbumsSerializer getAlbumsSerializer() {
         return albumsSerializer;
     }
 
+    /** @return Serializer des playlists */
     public PlaylistSerializer getPlaylistSerializer() {
         return playlistSerializer;
     }
 
+    /** @return Serializer des avis */
     public ReviewSerializer getReviewSerializer() {
         return reviewSerializer;
     }
 
+    /** @return Serializer des groupes */
     public GroupSerializer getGroupSerializer() {
         return groupSerializer;
     }
 
+    /** @return Serializer des artistes solo */
     public SoloSerializer getSoloSerializer() {
         return soloSerializer;
     }
 
+    /** @return Serializer des administrateurs */
     public AdministratorSerializer getAdministratorSerializer() {
         return administratorSerializer;
     }
 
+    /** @return Serializer des abonnés */
     public SubscribedSerializer getSubscribedSerializer() {
         return subscribedSerializer;
     }
