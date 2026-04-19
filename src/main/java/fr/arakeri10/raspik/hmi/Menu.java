@@ -10,11 +10,24 @@ import fr.arakeri10.raspik.songs.Track;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+/**
+ * Gère l'affichage de tous les menus du programme en mode console.
+ * Contient aussi des méthodes utilitaires pour lire les entrées utilisateur
+ * et afficher les détails des éléments (tracks, albums, artistes, etc.).
+ */
 public class Menu {
-    /* Scanner utilisé pour lire les données entrées par l'utilisateur */
+
+    /** Scanner utilisé pour lire les entrées utilisateur */
     private static final Scanner scanner = new Scanner(System.in);
 
-    /* Lecture d'une valeur entière */
+    // ==================== Lecture des valeurs ====================
+
+    /**
+     * Lit une valeur entière entrée par l'utilisateur.
+     * Retourne -1 si la valeur n'est pas un entier valide.
+     *
+     * @return entier saisi ou -1 si erreur
+     */
     public static int getIntValue() {
         try {
             String line = scanner.nextLine().trim();
@@ -24,14 +37,20 @@ public class Menu {
         }
     }
 
-    /* Lecture d'une chaîne de caractère */
+    /**
+     * Lit une chaîne de caractères entrée par l'utilisateur.
+     *
+     * @return chaîne saisie
+     */
     public static String getStringValue() {
         return scanner.nextLine();
     }
 
     // ==================== Menus Principaux ====================
 
-    /* Affichage du menu principal */
+    /**
+     * Affiche le menu principal.
+     */
     public static void showMainMenu() {
         System.out.println("\n========== Welcome to Raspik! ==========\n");
         System.out.println("1. Login");
@@ -41,7 +60,11 @@ public class Menu {
         System.out.print("\nEnter your choice: ");
     }
 
-    /* Affichage du menu principa avec le nom de l'utilisateur */
+    /**
+     * Affiche le menu principal avec le nom de l'utilisateur connecté.
+     *
+     * @param name nom de l'utilisateur
+     */
     public static void showMainMenu(String name) {
         System.out.println("\n========== Welcome back, " + name + "! ==========\n");
         System.out.println("1. Login");
@@ -51,7 +74,9 @@ public class Menu {
         System.out.print("\nEnter your choice: ");
     }
 
-    /* Menu de connexion */
+    /**
+     * Affiche le menu de connexion.
+     */
     public static void showLoginMenu() {
         System.out.println("\n--- Login Menu ---");
         System.out.println("1. Admin login");
@@ -61,7 +86,9 @@ public class Menu {
         System.out.print("Enter your choice: ");
     }
 
-    /* Menu visiteur */
+    /**
+     * Affiche le menu visiteur.
+     */
     public static void showVisitorMenu() {
         System.out.println("\n--- Visitor Menu ---");
         System.out.println("1. Browse & Listen to Music");
@@ -69,7 +96,9 @@ public class Menu {
         System.out.print("Enter your choice: ");
     }
 
-    /* Menu abonné */
+    /**
+     * Affiche le menu abonné.
+     */
     public static void showSubscribedMenu() {
         System.out.println("\n--- Subscribed Menu ---");
         System.out.println("1. Browse & Listen to music");
@@ -85,7 +114,9 @@ public class Menu {
 
     // ==================== Menu Admin ====================
 
-    /* Menu administrateur */
+    /**
+     * Affiche le menu administrateur.
+     */
     public static void showAdminMenu() {
         System.out.println("\n--- Admin Menu ---");
         System.out.println("1. Manage artists (Solo)");
@@ -98,53 +129,11 @@ public class Menu {
         System.out.print("Enter your choice: ");
     }
 
-    /* Gestion des artistes solo */
-    public static void showManageArtistsMenu() {
-        System.out.println("\n--- Manage Solo Artists ---");
-        System.out.println("1. List all artists");
-        System.out.println("2. Add a new artist");
-        System.out.println("3. View artist details");
-        System.out.println("4. Back");
-        System.out.print("Enter your choice: ");
-    }
-
-    /* Gestion des groupes */
-    public static void showManageGroupsMenu() {
-        System.out.println("\n--- Manage Groups ---");
-        System.out.println("1. List all groups");
-        System.out.println("2. Add a new group");
-        System.out.println("3. Add member to group");
-        System.out.println("4. View group details");
-        System.out.println("5. Back");
-        System.out.print("Enter your choice: ");
-    }
-
-    /*Gestion des albums */
-    public static void showManageAlbumsMenu() {
-        System.out.println("\n--- Manage Albums ---");
-        System.out.println("1. List all albums");
-        System.out.println("2. Add a new album (solo artist)");
-        System.out.println("3. Add a new album (group)");
-        System.out.println("4. Add track to album");
-        System.out.println("5. View album details");
-        System.out.println("6. Back");
-        System.out.print("Enter your choice: ");
-    }
-
-    /* Gestions des chansons */
-    public static void showManageTracksMenu() {
-        System.out.println("\n--- Manage Tracks ---");
-        System.out.println("1. List all tracks");
-        System.out.println("2. Add a new track");
-        System.out.println("3. Remove a track");
-        System.out.println("4. View track details");
-        System.out.println("5. Back");
-        System.out.print("Enter your choice: ");
-    }
-
     // ==================== Catalogue ====================
 
-    /* Menu catalogue */
+    /**
+     * Affiche le menu du catalogue musical.
+     */
     public static void showCatalogueMenu() {
         System.out.println("\n--- Catalogue ---");
         System.out.println("1. Search & play a track");
@@ -158,7 +147,11 @@ public class Menu {
 
     // ==================== Affichage Détails ====================
 
-    /* Affichage des détails d'une chanson */
+    /**
+     * Affiche les détails d'une chanson.
+     *
+     * @param track chanson à afficher
+     */
     public static void showTrackDetails(Track track) {
         System.out.println("\n  === Track Details ===");
         System.out.println("  Name     : " + track.getName());
@@ -167,15 +160,11 @@ public class Menu {
         System.out.println("  ID       : " + track.getTrackID());
     }
 
-    /* Actions possibles sur une chanson */
-    public static void showTrackActions() {
-        System.out.println("\n  1. Play this track");
-        System.out.println("  2. View artist info");
-        System.out.println("  3. Back");
-        System.out.print("  Choice: ");
-    }
-
-    /* Affichage des détails d'un album */
+    /**
+     * Affiche les détails d'un album.
+     *
+     * @param album album à afficher
+     */
     public static void showAlbumDetails(Albums album) {
         System.out.println("\n  === Album Details ===");
         System.out.println("  Name        : " + album.getName());
@@ -189,15 +178,11 @@ public class Menu {
         }
     }
 
-    /* Actions possibles sur un album */
-    public static void showAlbumActions() {
-        System.out.println("\n  1. Select a track from this album");
-        System.out.println("  2. View artist/group info");
-        System.out.println("  3. Back");
-        System.out.print("  Choice: ");
-    }
-
-    /* Affochage des détails d'un artiste solo */
+    /**
+     * Affiche les détails d'un artiste solo.
+     *
+     * @param solo artiste solo
+     */
     public static void showSoloDetails(Solo solo) {
         System.out.println("\n  === Artist Details ===");
         System.out.println("  Name        : " + solo.getName());
@@ -212,15 +197,11 @@ public class Menu {
         }
     }
 
-    /* Actions possibles sur un artiste solo */
-    public static void showSoloActions() {
-        System.out.println("\n  1. Select an album");
-        System.out.println("  2. Select a track");
-        System.out.println("  3. Back");
-        System.out.print("  Choice: ");
-    }
-
-    /* Affichage des détails d'un groupe */
+    /**
+     * Affiche les détails d'un groupe.
+     *
+     * @param group groupe à afficher
+     */
     public static void showGroupDetails(Group group) {
         System.out.println("\n  === Group Details ===");
         System.out.println("  Name        : " + group.getName());
@@ -231,60 +212,22 @@ public class Menu {
         }
     }
 
-    /* Action possibles sur un groupe */
-    public static void showGroupActions() {
-        System.out.println("\n  1. View a member's details");
-        System.out.println("  2. Back");
-        System.out.print("  Choice: ");
-    }
+    // ==================== Reviews ====================
 
-    /* Affichage des statistiques */
-    public static void showStatistics(int nbUsers, int nbTracks, int nbAlbums, int nbSolos, int nbGroups, int nbPlaylists, int nbReviews) {
-        System.out.println("\n  === Statistics ===");
-        System.out.println("  Users      : " + nbUsers);
-        System.out.println("  Tracks     : " + nbTracks);
-        System.out.println("  Albums     : " + nbAlbums);
-        System.out.println("  Artists    : " + nbSolos);
-        System.out.println("  Groups     : " + nbGroups);
-        System.out.println("  Playlists  : " + nbPlaylists);
-        System.out.println("  Reviews    : " + nbReviews);
-    }
-
-    // ==================== Écoute simulée (CLI) ====================
-
-    /* Simulation de la lecture d'une chanson */
-    public static void simulatePlay(Track track) {
-        int totalSec = Math.min(track.getDuration(), 5); // on simule max 5 sec en CLI
-        System.out.println("\n  ♪ Now playing: " + track.getName() + " by " + track.getArtist());
-        System.out.print("  [");
-        for (int i = 0; i < 20; i++) {
-            System.out.print("=");
-            System.out.flush();
-            try {
-                Thread.sleep((totalSec * 1000L) / 20);
-            } catch (InterruptedException e) {
-                break;
-            }
-        }
-        System.out.println("] Done!");
-    }
-
-    // ==================== Menus Notation & Avis ====================
-
-    
+    /**
+     * Affiche le menu pour noter et commenter une chanson.
+     */
     public static void showReviewMenu() {
         System.out.println("\n=== Rate & Review a Track ===");
         System.out.print("Enter the track name (or 'back' to return): ");
     }
 
-    public static void showRatingPrompt() {
-        System.out.print("Enter your rating (1-5 stars): ");
-    }
-
-    public static void showCommentPrompt() {
-        System.out.print("Enter your comment (or press Enter to skip): ");
-    }
-
+    /**
+     * Affiche les avis d'une chanson.
+     *
+     * @param track   chanson concernée
+     * @param reviews liste des avis
+     */
     public static void showReviewsForTrack(Track track, ArrayList<Review> reviews) {
         System.out.println("\n=== Reviews for: " + track.getName() + " ===");
         if (reviews.isEmpty()) {
@@ -303,25 +246,13 @@ public class Menu {
         }
     }
 
-    public static void showViewReviewMenu() {
-        System.out.println("\n=== View Reviews ===");
-        System.out.print("Enter the track name (or 'back' to return): ");
-    }
+    // ==================== Playlists ====================
 
-    // ==================== Menus Playlist ====================
-
-    public static void showCollaborativePlaylistMenu() {
-        System.out.println("\n=== Collaborative Playlists ===");
-        System.out.println("1. Create a collaborative playlist");
-        System.out.println("2. Join a collaborative playlist");
-        System.out.println("3. Add a track to collaborative playlist");
-        System.out.println("4. Remove a track from collaborative playlist");
-        System.out.println("5. View collaborative playlists");
-        System.out.println("6. Leave a collaborative playlist");
-        System.out.println("7. Return");
-        System.out.print("Enter your choice: ");
-    }
-
+    /**
+     * Affiche les détails d'une playlist.
+     *
+     * @param playlist playlist à afficher
+     */
     public static void showPlaylistDetails(Playlist playlist) {
         System.out.println("\n--- Playlist: " + playlist.getName() + " ---");
         System.out.println("Description: " + playlist.getDescription());
@@ -337,63 +268,33 @@ public class Menu {
         }
     }
 
-    public static void showCollaborativePlaylistList(ArrayList<Playlist> playlists) {
-        System.out.println("\n=== Available Collaborative Playlists ===");
-        if (playlists.isEmpty()) {
-            System.out.println("No collaborative playlists available.");
-        } else {
-            for (int i = 0; i < playlists.size(); i++) {
-                Playlist p = playlists.get(i);
-                System.out.println((i + 1) + ". " + p.getName() +
-                        " (" + p.getTracks().size() + " tracks, " +
-                        p.getAuthor().size() + " contributors)");
-            }
-        }
-    }
-
-    public static void showPlaylistManagementMenu() {
-        System.out.println("\n=== Manage Your Playlists ===");
-        System.out.println("1. View your playlists");
-        System.out.println("2. Add a track to a playlist");
-        System.out.println("3. Remove a track from a playlist");
-        System.out.println("4. Delete a playlist");
-        System.out.println("5. Return");
-        System.out.print("Enter your choice: ");
-    }
-
     // ==================== Utilitaires ====================
 
+    /**
+     * Formate une durée en secondes au format mm:ss.
+     *
+     * @param seconds durée en secondes
+     * @return durée formatée
+     */
     public static String formatDuration(int seconds) {
         return String.format("%d:%02d", seconds / 60, seconds % 60);
     }
 
-    public static void clearScreen() {
-        // On évite l'appel système en mode non-interactif
-        System.out.println("\n");
-    }
-
-    public static void pause(int ms) {
-        try {
-            Thread.sleep(ms);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
-    }
-
-    public static void showMessage(String message) {
-        System.out.println(message);
-    }
-
+    /**
+     * Affiche un message d'erreur.
+     *
+     * @param message texte à afficher
+     */
     public static void showError(String message) {
         System.out.println("[ERROR] " + message);
     }
 
+    /**
+     * Affiche un message de succès.
+     *
+     * @param message texte à afficher
+     */
     public static void showSuccess(String message) {
         System.out.println("[OK] " + message);
-    }
-
-    public static void pressEnterToContinue() {
-        System.out.print("\nPress Enter to continue...");
-        scanner.nextLine();
     }
 }
