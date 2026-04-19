@@ -1,76 +1,120 @@
 package fr.arakeri10.raspik.songs;
 
-/* Importation des classes artistes nécessaires */
-import fr.arakeri10.raspik.artist.Group;   /* Importation de la classe Group */
-import fr.arakeri10.raspik.artist.Solo;    /* Importation de la classe Solo */
+import fr.arakeri10.raspik.artist.Group;
+import fr.arakeri10.raspik.artist.Solo;
 
 import java.util.ArrayList;
 
+/**
+ * Représente un album musical.
+ * Un album peut être associé soit à un artiste solo, soit à un groupe.
+ * Contient un identifiant unique, un nom, une description et une liste de titres.
+ */
 public class Albums {
 
-    /* Attributs de notre classe Albums */
-    private static int albumID = 0;              /* Compteur du nombre d'identifiants créés */
-    private final int id;                        /* Identifiant unique de l'album */
+    /** Compteur statique utilisé pour générer les identifiants uniques */
+    private static int albumID = 0;
 
-    private String name;                         /* Nom de l'album */
-    private String description;                  /* Description de l'album */
+    /** Identifiant unique de l'album */
+    private final int id;
 
-    private Solo artist;                         /* Artiste solo ayant créé l'album (si applicable) */
-    private Group group;                         /* Groupe ayant créé l'album (si applicable) */
+    /** Nom de l'album */
+    private String name;
 
-    private ArrayList<String> tracks;            /* Liste des titres présents dans l'album */
+    /** Description de l'album */
+    private String description;
 
-    /* Constructeur par défaut : crée un album vide sans artiste ni groupe */
+    /** Artiste solo associé (si applicable) */
+    private Solo artist;
+
+    /** Groupe associé (si applicable) */
+    private Group group;
+
+    /** Liste des titres présents dans l'album */
+    private ArrayList<String> tracks;
+
+    /**
+     * Constructeur par défaut.
+     * Crée un album vide sans artiste ni groupe.
+     */
     public Albums() {
         this.name = "None";
         this.description = "None";
         this.artist = null;
         this.group = null;
         this.tracks = new ArrayList<>();
-        this.id = albumID;
-        albumID++;
+        this.id = albumID++;
     }
 
-    /* Constructeur : création d'un album associé à un artiste solo */
+    /**
+     * Constructeur pour un album créé par un artiste solo.
+     *
+     * @param name nom de l'album
+     * @param description description de l'album
+     * @param artist artiste solo associé
+     */
     public Albums(String name, String description, Solo artist) {
         this.name = name;
         this.description = description;
         this.artist = artist;
-        this.group = null;                       /* Pas de groupe si artiste solo */
+        this.group = null;
         this.tracks = new ArrayList<>();
-        this.id = albumID;
-        albumID++;
+        this.id = albumID++;
     }
 
-    /* Constructeur : création d'un album associé à un groupe */
+    /**
+     * Constructeur pour un album créé par un groupe.
+     *
+     * @param name nom de l'album
+     * @param description description de l'album
+     * @param group groupe associé
+     */
     public Albums(String name, String description, Group group) {
         this.name = name;
         this.description = description;
         this.group = group;
-        this.artist = null;                      /* Pas d'artiste solo si groupe */
+        this.artist = null;
         this.tracks = new ArrayList<>();
-        this.id = albumID;
-        albumID++;
+        this.id = albumID++;
     }
 
-    /* Récupération des valeurs des attributs de l'album */
+    /** @return nom de l'album */
     public String getName() { return name; }
+
+    /** @return description de l'album */
     public String getDescription() { return description; }
+
+    /** @return artiste solo associé ou null */
     public Solo getArtist() { return artist; }
+
+    /** @return groupe associé ou null */
     public Group getGroup() { return group; }
+
+    /** @return liste des titres de l'album */
     public ArrayList<String> getTracks() { return tracks; }
 
-    /* Ajout d'un titre dans la liste des morceaux */
+    /**
+     * Ajoute un titre à l'album.
+     * Ne l'ajoute pas si le titre est déjà présent.
+     *
+     * @param track nom du morceau
+     */
     public void addTrack(String track) {
-        if (!this.tracks.contains(track)) this.tracks.add(track);    /* Vérifie que l'on n'ajoute pas deux fois la même chanson */
+        if (!this.tracks.contains(track)) this.tracks.add(track);
     }
 
-    /* Suppression d'un titre de l'album */
+    /**
+     * Supprime un titre de l'album.
+     *
+     * @param track nom du morceau à retirer
+     */
     public void removeTrack(String track) {
         this.tracks.remove(track);
     }
 
-    /* Affichage des données principales de l'album */
+    /**
+     * Retourne une représentation textuelle simple de l'album.
+     */
     @Override
     public String toString() {
         return "Album: " + this.name +
@@ -79,16 +123,20 @@ public class Albums {
                 " | Description: " + this.description;
     }
 
-    /* Récupération de l'identifiant unique de l'album */
+    /** @return identifiant unique de l'album */
     public int getAlbumID() { return id; }
 
-    /* Synchronisation du compteur d'identifiants après le chargement des albums depuis la liste des albums */
+    /**
+     * Synchronise le compteur d'identifiants après chargement depuis les fichiers.
+     * Permet d'éviter les doublons d'ID lors de la création de nouveaux albums.
+     *
+     * @param loaded liste des albums chargés
+     */
     public static void syncCounter(ArrayList<Albums> loaded) {
         int max = -1;
-        for (Albums a : loaded) {                 /* On cherche l'identifiant le plus grand dans notre liste d'albums chargés */
+        for (Albums a : loaded) {
             if (a.id > max) max = a.id;
         }
-        albumID = max + 1;                        /* Le prochain album créé aura comme identifiant unique
-                                                     le plus grand existant dans la liste avant création du nouvel album + 1 */
+        albumID = max + 1;
     }
 }
