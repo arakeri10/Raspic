@@ -1,7 +1,8 @@
 package fr.arakeri10.raspik;
 
-import fr.arakeri10.raspik.software.Software;
-import fr.arakeri10.raspik.software.SoftwareGUI;
+import fr.arakeri10.raspik.software.cli.Menu;
+import fr.arakeri10.raspik.software.cli.Software;
+import fr.arakeri10.raspik.software.gui.SoftwareGUI;
 
 import javafx.application.Application;
 
@@ -20,8 +21,26 @@ public class Raspic {
      */
     public static void main(String[] args) {
 
-//        new Software().run();   // Lance la version console
+        System.out.println("Bienvenue dans Raspik - Logiciel de gestion de Raspberry Pi");
+        System.out.println("Choisissez le programme.");
+        System.out.println("1. Version console");
+        System.out.println("2. Version graphique");
+        System.out.println("3. Quitter");
+        switch (Menu.getIntValue()) {
+            case 1:
+                new Software().run();   // Lance la version console
+                break;
+            case 2:
+                Application.launch(SoftwareGUI.class, args);   // Version graphique
+                break;
+            case 3:
+                System.out.println("Merci d'avoir utilisé Raspik. À bientôt !");
+                System.exit(0);
+                break;
+            default:
+                System.out.println("Option invalide. Veuillez choisir 1, 2 ou 3.");
+                break;
+        }
 
-        Application.launch(SoftwareGUI.class, args);   // Version graphique
     }
 }

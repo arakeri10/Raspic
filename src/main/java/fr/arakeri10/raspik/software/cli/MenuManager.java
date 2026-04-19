@@ -1,8 +1,7 @@
-package fr.arakeri10.raspik.software;
+package fr.arakeri10.raspik.software.cli;
 
 import fr.arakeri10.raspik.artist.Group;
 import fr.arakeri10.raspik.artist.Solo;
-import fr.arakeri10.raspik.hmi.Menu;
 import fr.arakeri10.raspik.ressouces.Choice;
 import fr.arakeri10.raspik.songs.Albums;
 import fr.arakeri10.raspik.songs.Playlist;

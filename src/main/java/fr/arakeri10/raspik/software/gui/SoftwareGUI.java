@@ -1,4 +1,4 @@
-package fr.arakeri10.raspik.software;
+package fr.arakeri10.raspik.software.gui;
 
 import fr.arakeri10.raspik.artist.Group;
 import fr.arakeri10.raspik.artist.Solo;
