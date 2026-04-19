@@ -20,8 +20,8 @@ public class Raspic {
      */
     public static void main(String[] args) {
 
-        new Software().run();   // Lance la version console
+//        new Software().run();   // Lance la version console
 
-        // Application.launch(SoftwareGUI.class, args);   // Version graphique (désactivée)
+        Application.launch(SoftwareGUI.class, args);   // Version graphique
     }
 }

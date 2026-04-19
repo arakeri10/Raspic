@@ -25,7 +25,7 @@ public class Solo {
     private String description;
 
     /** Liste des albums de l'artiste solo */
-    private ArrayList<Albums> albums;
+    private transient ArrayList<Albums> albums;
 
     /** Liste des morceaux de l'artiste solo */
     private ArrayList<Track> tracks;
@@ -81,7 +81,10 @@ public class Solo {
      *
      * @return Liste des albums
      */
-    public ArrayList<Albums> getAlbums() { return albums; }
+    public ArrayList<Albums> getAlbums() {
+        if (albums == null) albums = new ArrayList<>();
+        return albums;
+    }
 
     /**
      * Retourne la liste des morceaux de l'artiste solo.

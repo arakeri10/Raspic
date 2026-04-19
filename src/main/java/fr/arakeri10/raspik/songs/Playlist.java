@@ -1,4 +1,4 @@
-package fr.arakeri10.raspik.playlist;
+package fr.arakeri10.raspik.songs;
 
 import java.util.ArrayList;
 

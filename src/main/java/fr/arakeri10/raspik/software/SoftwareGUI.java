@@ -486,18 +486,85 @@ public class SoftwareGUI extends Application {
     }
 
     private void showManagePlaylists() {
-        clear(); Subscribed s = (Subscribed) currentUser; VBox box = card();
+        clear();
+        Subscribed subscribed = (Subscribed) currentUser;
+        VBox box = card();
         box.getChildren().addAll(title("Your Playlists"), spacer(10));
-        if (s.getPlaylists().isEmpty()) box.getChildren().add(sub("No playlists."));
-        else for (Playlist p : s.getPlaylists()) {
-            VBox pc = new VBox(3); pc.setPadding(new Insets(8)); pc.setStyle("-fx-background-color:" + INPUT + ";-fx-background-radius:8;");
-            pc.getChildren().addAll(lbl(p.getName() + (p.isCollaborative() ? " [Collab]" : "")),
-                    new Label("Tracks: " + p.getTracks().size()) {{ setStyle("-fx-text-fill:" + MUTED + ";-fx-font-size:11;"); }});
-            for (String t : p.getTracks()) pc.getChildren().add(new Label("  • " + t) {{ setStyle("-fx-text-fill:" + TXT + ";-fx-font-size:11;"); }});
-            box.getChildren().add(pc);
+        if (subscribed.getPlaylists().isEmpty()) {
+            box.getChildren().add(sub("No playlists yet."));
+        } else {
+            for (Playlist p : subscribed.getPlaylists()) {
+                HBox row = new HBox(10);
+                row.setAlignment(Pos.CENTER_LEFT);
+                row.setPadding(new Insets(8));
+                row.setStyle("-fx-background-color:" + INPUT + ";-fx-background-radius:8;");
+                Label name = lbl(p.getName() + (p.isCollaborative() ? " [Collab]" : "") + "  (" + p.getTracks().size() + " tracks)");
+                Region sp = new Region(); HBox.setHgrow(sp, Priority.ALWAYS);
+                Button mb = new Button("Manage");
+                mb.setStyle("-fx-background-color:" + ACCENT + ";-fx-text-fill:white;-fx-background-radius:6;-fx-cursor:hand;-fx-font-weight:bold;");
+                mb.setOnAction(e -> showPlaylistDetail(p, subscribed));
+                row.getChildren().addAll(name, sp, mb);
+                box.getChildren().add(row);
+            }
         }
         Button bb = btn("Back", "#333345"); bb.setOnAction(e -> showSubscribedMenu());
-        box.getChildren().add(bb); contentArea.getChildren().add(box);
+        box.getChildren().add(bb);
+        contentArea.getChildren().add(box);
+    }
+
+    private void showPlaylistDetail(Playlist playlist, Subscribed subscribed) {
+        clear();
+        VBox box = card();
+        box.getChildren().addAll(title(playlist.getName()), sub(playlist.getDescription() + (playlist.isCollaborative() ? " [Collab]" : "")), spacer(10));
+        box.getChildren().add(lbl("Tracks:"));
+        VBox trackList = new VBox(5);
+        refreshPlaylistTracks(trackList, playlist, subscribed);
+        box.getChildren().add(trackList);
+        box.getChildren().add(spacer(10));
+        box.getChildren().add(lbl("Add a track:"));
+        TextField addTf = tf("Track name");
+        Label st = stLbl();
+        Button addBtn = btn("Add", OK);
+        addBtn.setOnAction(e -> {
+            Track t = getTrack(addTf.getText().trim());
+            if (t == null) { st(st, "Track not found.", false); return; }
+            playlist.addTrack(t.getName(), subscribed.getUserID());
+            addTf.clear();
+            st(st, "Added!", true);
+            refreshPlaylistTracks(trackList, playlist, subscribed);
+        });
+        Button delBtn = btn("Delete Playlist", ACCENT);
+        delBtn.setOnAction(e -> {
+            subscribed.getPlaylists().remove(playlist);
+            playlists.remove(playlist);
+            showManagePlaylists();
+        });
+        Button bb = btn("Back", "#333345"); bb.setOnAction(e -> showManagePlaylists());
+        box.getChildren().addAll(addTf, st, addBtn, spacer(10), delBtn, bb);
+        contentArea.getChildren().add(box);
+    }
+
+    private void refreshPlaylistTracks(VBox trackList, Playlist playlist, Subscribed subscribed) {
+        trackList.getChildren().clear();
+        if (playlist.getTracks().isEmpty()) {
+            trackList.getChildren().add(sub("No tracks yet."));
+        } else {
+            for (String trackName : new ArrayList<>(playlist.getTracks())) {
+                HBox row = new HBox(10);
+                row.setAlignment(Pos.CENTER_LEFT);
+                Label tl = new Label("  • " + trackName);
+                tl.setStyle("-fx-text-fill:" + TXT + ";-fx-font-size:12;");
+                Region sp = new Region(); HBox.setHgrow(sp, Priority.ALWAYS);
+                Button rem = new Button("✕");
+                rem.setStyle("-fx-background-color:transparent;-fx-text-fill:" + ACCENT + ";-fx-cursor:hand;-fx-font-size:13;-fx-font-weight:bold;");
+                rem.setOnAction(e -> {
+                    playlist.removeTrack(trackName, subscribed.getUserID());
+                    refreshPlaylistTracks(trackList, playlist, subscribed);
+                });
+                row.getChildren().addAll(tl, sp, rem);
+                trackList.getChildren().add(row);
+            }
+        }
     }
 
     private void showHistory() {
