@@ -1,18 +1,30 @@
 package fr.arakeri10.raspik.data.fileManager;
 
+/**
+ * Gère l'accès aux fichiers du programme.
+ * Cette classe contient simplement un JsonManager utilisé pour lire et écrire les données.
+ */
 public class FileManager {
 
-    /* Attributs de notre classe FileManager */
-    private JsonManager jsonManager;          /* Gestionnaire JSON utilisé pour lire/écrire les données */
+    /** Gestionnaire JSON utilisé pour lire et écrire les données */
+    private JsonManager jsonManager;
 
-    /* Constructeur : Pour créer un FileManager, on initialise simplement le JsonManager */
+    /**
+     * Constructeur.
+     * Initialise le FileManager avec un JsonManager prêt à l'emploi.
+     */
     public FileManager() {
         this.jsonManager = new JsonManager();
     }
 
-    /* Récupération du gestionnaire JSON */
+    /**
+     * Retourne le gestionnaire JSON.
+     *
+     * @return JsonManager utilisé par le FileManager
+     */
     public JsonManager getJsonManager() {
         return jsonManager;
     }
 
 }
+
