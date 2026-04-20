@@ -629,22 +629,190 @@ public class SoftwareGUI extends Application {
     }
 
     private void showCollabMenu() {
-        clear(); VBox box = card(); box.getChildren().addAll(title("Collaborative Playlists"), spacer(10));
-        Button b1 = btn("Create", ACCENT); b1.setOnAction(e -> showCreatePlaylist());
-        Button b2 = btn("View All", INPUT); b2.setOnAction(e -> {
-            clear(); VBox vb = card(); vb.getChildren().addAll(title("All Collab Playlists"), spacer(10));
-            ArrayList<Playlist> cp = playlists.stream().filter(Playlist::isCollaborative).collect(Collectors.toCollection(ArrayList::new));
-            if (cp.isEmpty()) vb.getChildren().add(sub("None."));
-            else for (Playlist p : cp) {
-                VBox pc = new VBox(3); pc.setPadding(new Insets(8)); pc.setStyle("-fx-background-color:" + INPUT + ";-fx-background-radius:8;");
-                pc.getChildren().addAll(lbl(p.getName() + " (" + p.getTracks().size() + " tracks, " + p.getAuthor().size() + " contributors)"));
-                vb.getChildren().add(pc);
+        clear();
+        VBox box = card();
+        box.getChildren().addAll(title("Collaborative Playlists"), spacer(10));
+
+        Button b1 = btn("Create Collaborative Playlist", ACCENT);
+        b1.setOnAction(e -> showCreateCollabPlaylist());
+
+        Button b2 = btn("Join a Playlist", INPUT);
+        b2.setOnAction(e -> showJoinCollabPlaylist());
+
+        Button b3 = btn("View All Collaborative Playlists", INPUT);
+        b3.setOnAction(e -> showAllCollabPlaylists());
+
+        Button b4 = btn("My Collaborative Playlists", INPUT);
+        b4.setOnAction(e -> showMyCollabPlaylists());
+
+        Button bb = btn("Back", "#333345");
+        bb.setOnAction(e -> showSubscribedMenu());
+
+        box.getChildren().addAll(b1, b2, b3, b4, bb);
+        contentArea.getChildren().add(box);
+    }
+
+    private void showCreateCollabPlaylist() {
+        clear();
+        VBox box = card();
+        box.getChildren().addAll(title("Create Collaborative Playlist"), spacer(10));
+
+        TextField nf = tf("Playlist Name");
+        TextField df = tf("Description");
+        Label st = stLbl();
+
+        Button cr = btn("Create", OK);
+        cr.setOnAction(e -> {
+            if (nf.getText().isBlank()) {
+                st(st, "Name required.", false);
+                return;
             }
-            Button bk = btn("Back", "#333345"); bk.setOnAction(ev -> showCollabMenu());
-            vb.getChildren().add(bk); contentArea.getChildren().add(vb);
+            Subscribed s = (Subscribed) currentUser;
+            Playlist p = new Playlist(
+                    nf.getText().trim(),
+                    df.getText().isBlank() ? "Collaborative playlist" : df.getText().trim(),
+                    s.getUserID(),
+                    true  // IMPORTANT: collaborative = true
+            );
+            s.addPlaylist(p);
+            playlists.add(p);
+            st(st, "Collaborative playlist created!", true);
+            nf.clear();
+            df.clear();
         });
-        Button bb = btn("Back", "#333345"); bb.setOnAction(e -> showSubscribedMenu());
-        box.getChildren().addAll(b1, b2, bb); contentArea.getChildren().add(box);
+
+        Button bb = btn("Back", "#333345");
+        bb.setOnAction(e -> showCollabMenu());
+
+        box.getChildren().addAll(nf, df, st, cr, bb);
+        contentArea.getChildren().add(box);
+    }
+
+    private void showJoinCollabPlaylist() {
+        clear();
+        Subscribed sub = (Subscribed) currentUser;
+        VBox box = card();
+        box.getChildren().addAll(title("Join Collaborative Playlist"), spacer(10));
+
+        // Filtrer les playlists collaboratives que l'utilisateur n'a pas encore rejointes
+        ArrayList<Playlist> available = playlists.stream()
+                .filter(p -> p.isCollaborative() && !p.isAuthor(sub.getUserID()))
+                .collect(Collectors.toCollection(ArrayList::new));
+
+        if (available.isEmpty()) {
+            box.getChildren().add(sub("No collaborative playlists available to join."));
+        } else {
+            box.getChildren().add(sub("Available playlists:"));
+            for (Playlist p : available) {
+                HBox row = new HBox(10);
+                row.setAlignment(Pos.CENTER_LEFT);
+                row.setPadding(new Insets(8));
+                row.setStyle("-fx-background-color:" + INPUT + ";-fx-background-radius:8;");
+
+                Label info = lbl(p.getName() + " (" + p.getTracks().size() + " tracks, " +
+                        p.getAuthor().size() + " contributors)");
+                Region sp = new Region();
+                HBox.setHgrow(sp, Priority.ALWAYS);
+
+                Button joinBtn = new Button("Join");
+                joinBtn.setStyle("-fx-background-color:" + OK + ";-fx-text-fill:white;-fx-background-radius:6;-fx-cursor:hand;");
+                joinBtn.setOnAction(e -> {
+                    p.addAuthor(sub.getUserID());
+                    sub.addPlaylist(p);
+                    showJoinCollabPlaylist(); // Rafraîchir l'affichage
+                });
+
+                row.getChildren().addAll(info, sp, joinBtn);
+                box.getChildren().add(row);
+            }
+        }
+
+        Button bb = btn("Back", "#333345");
+        bb.setOnAction(e -> showCollabMenu());
+        box.getChildren().add(bb);
+        contentArea.getChildren().add(box);
+    }
+
+    private void showAllCollabPlaylists() {
+        clear();
+        VBox box = card();
+        box.getChildren().addAll(title("All Collaborative Playlists"), spacer(10));
+
+        ArrayList<Playlist> cp = playlists.stream()
+                .filter(Playlist::isCollaborative)
+                .collect(Collectors.toCollection(ArrayList::new));
+
+        if (cp.isEmpty()) {
+            box.getChildren().add(sub("No collaborative playlists yet."));
+        } else {
+            for (Playlist p : cp) {
+                VBox pc = new VBox(5);
+                pc.setPadding(new Insets(10));
+                pc.setStyle("-fx-background-color:" + INPUT + ";-fx-background-radius:8;");
+
+                Label name = lbl(p.getName());
+                Label desc = new Label(p.getDescription());
+                desc.setStyle("-fx-text-fill:" + MUTED + ";-fx-font-size:11;");
+                Label stats = new Label(p.getTracks().size() + " tracks • " +
+                        p.getAuthor().size() + " contributors");
+                stats.setStyle("-fx-text-fill:" + MUTED + ";-fx-font-size:11;");
+
+                pc.getChildren().addAll(name, desc, stats);
+                box.getChildren().add(pc);
+            }
+        }
+
+        Button bb = btn("Back", "#333345");
+        bb.setOnAction(e -> showCollabMenu());
+        box.getChildren().add(bb);
+        contentArea.getChildren().add(box);
+    }
+
+    private void showMyCollabPlaylists() {
+        clear();
+        Subscribed sub = (Subscribed) currentUser;
+        VBox box = card();
+        box.getChildren().addAll(title("My Collaborative Playlists"), spacer(10));
+
+        // Filtrer les playlists collaboratives de l'utilisateur
+        ArrayList<Playlist> myCollab = sub.getPlaylists().stream()
+                .filter(Playlist::isCollaborative)
+                .collect(Collectors.toCollection(ArrayList::new));
+
+        if (myCollab.isEmpty()) {
+            box.getChildren().add(sub("You haven't joined any collaborative playlists yet."));
+        } else {
+            for (Playlist p : myCollab) {
+                HBox row = new HBox(10);
+                row.setAlignment(Pos.CENTER_LEFT);
+                row.setPadding(new Insets(8));
+                row.setStyle("-fx-background-color:" + INPUT + ";-fx-background-radius:8;");
+
+                Label name = lbl(p.getName() + " (" + p.getTracks().size() + " tracks)");
+                Region sp = new Region();
+                HBox.setHgrow(sp, Priority.ALWAYS);
+
+                Button manageBtn = new Button("Manage");
+                manageBtn.setStyle("-fx-background-color:" + ACCENT + ";-fx-text-fill:white;-fx-background-radius:6;-fx-cursor:hand;");
+                manageBtn.setOnAction(e -> showPlaylistDetail(p, sub));
+
+                Button leaveBtn = new Button("Leave");
+                leaveBtn.setStyle("-fx-background-color:" + WARN + ";-fx-text-fill:white;-fx-background-radius:6;-fx-cursor:hand;");
+                leaveBtn.setOnAction(e -> {
+                    p.removeAuthor(sub.getUserID());
+                    sub.getPlaylists().remove(p);
+                    showMyCollabPlaylists(); // Rafraîchir
+                });
+
+                row.getChildren().addAll(name, sp, manageBtn, leaveBtn);
+                box.getChildren().add(row);
+            }
+        }
+
+        Button bb = btn("Back", "#333345");
+        bb.setOnAction(e -> showCollabMenu());
+        box.getChildren().add(bb);
+        contentArea.getChildren().add(box);
     }
 
     // ==================== Recherche ====================
