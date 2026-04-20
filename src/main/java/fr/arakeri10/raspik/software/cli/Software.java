@@ -95,10 +95,10 @@ public class Software {
             group1.addMember(artist3);
             this.groups.add(group1);
 
-            Track t1 = new Track("Track 1", 180, "Artist 1");
-            Track t2 = new Track("Track 2", 210, "Artist 2");
-            Track t3 = new Track("Track 3", 195, "Artist 3");
-            Track t4 = new Track("Track 4", 240, "Artist 1");
+            Track t1 = new Track("Track 1", 10, "Artist 1");
+            Track t2 = new Track("Track 2", 8, "Artist 2");
+            Track t3 = new Track("Track 3", 5, "Artist 3");
+            Track t4 = new Track("Track 4", 7, "Artist 1");
             this.tracks.add(t1);
             this.tracks.add(t2);
             this.tracks.add(t3);

@@ -80,8 +80,8 @@ public class SoftwareGUI extends Application {
             Solo a1 = new Solo("Artist 1", "Desc 1"), a2 = new Solo("Artist 2", "Desc 2"), a3 = new Solo("Artist 3", "Desc 3");
             solos.add(a1); solos.add(a2); solos.add(a3);
             Group g1 = new Group("Group 1", "Desc G1"); g1.addMember(a2); g1.addMember(a3); groups.add(g1);
-            Track t1 = new Track("Track 1", 180, "Artist 1"), t2 = new Track("Track 2", 210, "Artist 2"),
-                    t3 = new Track("Track 3", 195, "Artist 3"), t4 = new Track("Track 4", 240, "Artist 1");
+            Track t1 = new Track("Track 1", 10, "Artist 1"), t2 = new Track("Track 2", 5, "Artist 2"),
+                    t3 = new Track("Track 3", 8, "Artist 3"), t4 = new Track("Track 4", 7, "Artist 1");
             tracks.add(t1); tracks.add(t2); tracks.add(t3); tracks.add(t4);
             Albums al1 = new Albums("Album 1", "First album", a1); al1.addTrack(t1.getName()); al1.addTrack(t4.getName()); a1.getAlbums().add(al1);
             Albums al2 = new Albums("Album 2", "Group album", g1); al2.addTrack(t2.getName()); al2.addTrack(t3.getName());
@@ -364,7 +364,7 @@ public class SoftwareGUI extends Application {
         Button stop = btn("Stop & Back", "#333345");
         box.getChildren().add(stop); contentArea.getChildren().add(box);
 
-        int simDur = Math.min(track.getDuration(), 8); // max 8 sec de simulation
+        int simDur = track.getDuration();
         Timeline tl = new Timeline(new KeyFrame(Duration.seconds(simDur), new KeyValue(pb.progressProperty(), 1.0)));
         tl.play();
 
